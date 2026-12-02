@@ -6,6 +6,14 @@
   var root = document.documentElement;
   root.classList.add("js");
 
+  // Old links ending in .html still work; show the clean address (/privacy, /terms, /support) instead.
+  try {
+    var path = location.pathname;
+    if (/\.html$/.test(path) && !/\/404\.html$/.test(path) && window.history && history.replaceState) {
+      history.replaceState(null, "", path.replace(/\/index\.html$/, "/").replace(/\.html$/, "") + location.search + location.hash);
+    }
+  } catch (e) { /* leave the address as it is */ }
+
   // Same rule as the app (TimeOfDay.swift): dark mode is night; otherwise dawn 5-11, day 11-17, dusk after.
   function sceneFor(date, dark) {
     if (dark) return "night";

@@ -18,6 +18,11 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
+## Page addresses
+
+Link to pages without `.html` (`/privacy`, `/terms`, `/support`). GitHub Pages serves `privacy.html` at `/privacy`,
+and `site.js` tidies the address bar when someone arrives on an old `.html` link, so those keep working too.
+
 ## Icons
 
 Icons are [Lucide](https://lucide.dev) line icons (ISC licence, see `assets/LICENSE-lucide.txt`), drawn at a 1.75 stroke

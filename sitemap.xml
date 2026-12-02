@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://carecal.org/</loc></url>
-  <url><loc>https://carecal.org/support.html</loc></url>
-  <url><loc>https://carecal.org/privacy.html</loc></url>
-  <url><loc>https://carecal.org/terms.html</loc></url>
+  <url><loc>https://carecal.org/support</loc></url>
+  <url><loc>https://carecal.org/privacy</loc></url>
+  <url><loc>https://carecal.org/terms</loc></url>
 </urlset>
