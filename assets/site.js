@@ -58,7 +58,7 @@
     }
 
     // Films: a quiet muted preview while on screen; a play button starts the full film with sound.
-    // Computers: the film is the hero ([data-stage]) and plays with sound in a full-window player.
+    // Computers: the film plays with sound in a full-window player (the hero shows a silent loop).
     // Tablets and phones: the film section below the hero plays it in place (vertical cut on phones).
     // Only the visible one ever loads.
     var saveData = navigator.connection && navigator.connection.saveData;
@@ -71,15 +71,17 @@
     if (theater && typeof theater.showModal !== "function") theater = null;
     var theaterVideo = theater && theater.querySelector("video");
     var theaterFrom = null, theaterOpener = null;
+    var heroSync = function () {};
     var openTheater = function (f) {
       for (var o = 0; o < films.length; o++) if (films[o].started) films[o].frame.querySelector("video").pause();
-      theaterFrom = f;
+      theaterFrom = f || null;
       theaterOpener = document.activeElement;
-      f.frame.querySelector("video").pause();
+      if (f) f.frame.querySelector("video").pause();
       if (!theaterVideo.getAttribute("src")) theaterVideo.src = theaterVideo.getAttribute("data-src");
       if (theaterVideo.ended) theaterVideo.currentTime = 0;
       root.classList.add("theater-open");
       theater.showModal();
+      heroSync();
       safePlay(theaterVideo);
     };
     if (theater) {
@@ -88,6 +90,7 @@
         root.classList.remove("theater-open");
         var f = theaterFrom;
         if (f && f.onScreen && !f.userPaused && !f.started) safePlay(f.frame.querySelector("video"));
+        heroSync();
         if (theaterOpener && theaterOpener.focus && document.contains(theaterOpener)) theaterOpener.focus({ preventScroll: true });
       });
       theater.querySelector(".theater-close").addEventListener("click", function () { theater.close(); });
@@ -179,18 +182,19 @@
     var frames = document.querySelectorAll("[data-film]");
     for (var fi = 0; fi < frames.length; fi++) setupFilm(frames[fi]);
 
-    // The film someone can see at this screen size (the hero one on computers).
+    // The film section someone can see at this screen size (none on computers, where the film
+    // plays in the full-window player instead).
     var visibleFilm = function () {
       for (var v = 0; v < films.length; v++) if (films[v].frame.offsetParent !== null) return films[v];
-      return films[0];
+      return null;
     };
-    if (films.length) {
+    if (films.length || theater) {
       // Play buttons outside a frame ("Play with sound" beside the film).
       var outer = document.querySelectorAll("[data-play]");
       for (var q = 0; q < outer.length; q++) {
         if (outer[q].closest("[data-film]")) continue;
         outer[q].hidden = false;
-        outer[q].addEventListener("click", function () { visibleFilm().playFull(); });
+        outer[q].addEventListener("click", function () { var f = visibleFilm(); if (f) f.playFull(); else if (theater) openTheater(null); });
       }
       // "Watch the film" in the hero and "Watch" in the menu: open the player on computers;
       // elsewhere bring the film into view and start it in place.
@@ -199,6 +203,7 @@
         watch[w].addEventListener("click", function (e) {
           e.preventDefault();
           var f = visibleFilm();
+          if (!f) { if (theater) openTheater(null); return; }
           if (!(theater && f.frame.hasAttribute("data-theater"))) {
             f.frame.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
           }
@@ -207,42 +212,60 @@
       }
     }
 
-    // Computers: the hero film starts as a rounded panel and opens to the full width of the window
-    // as it rises to the top of the screen.
-    var stage = document.querySelector("[data-stage]");
-    if (stage && !reduceMotion && window.requestAnimationFrame) {
-      var stageFrame = stage.querySelector(".stage-frame");
-      var stageTop = 0, ticking = false;
-      // Opened, the film fills the window under the header: 16:9 at most, and no wider than 2:1
-      // (on very short windows it runs a little past the bottom instead of being cropped further).
-      var measure = function () {
-        var vw = stage.clientWidth, headerH = header ? header.offsetHeight : 0;
-        var h = Math.min(vw * 9 / 16, Math.max(vw / 2, window.innerHeight - headerH));
-        stageFrame.style.setProperty("--h", Math.round(h) + "px");
-        stageTop = stage.getBoundingClientRect().top + window.scrollY;
+    // Computers: the film plays silently behind the hero. It loads only on screens where it shows,
+    // never with Reduce Motion or Data Saver on, pauses off screen and while the full film plays,
+    // and has its own pause button.
+    var heroVideo = document.querySelector("[data-hero-video]");
+    if (heroVideo) {
+      var heroPause = document.querySelector("[data-hero-pause]");
+      var desktopQuery = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
+      var heroCan = !reduceMotion && !saveData && !!desktopQuery;
+      var heroSeen = true, heroUserPaused = false;
+      heroSync = function () {
+        var shown = heroCan && desktopQuery.matches;
+        if (heroPause) heroPause.hidden = !shown;
+        if (shown && heroSeen && !heroUserPaused && !(theater && theater.open)) {
+          if (!heroVideo.getAttribute("src")) { heroVideo.preload = "auto"; heroVideo.src = heroVideo.getAttribute("data-src"); }
+          safePlay(heroVideo);
+        } else if (!heroVideo.paused) {
+          heroVideo.pause();
+        }
       };
-      var paint = function () {
-        ticking = false;
-        if (stage.offsetParent === null) return;
-        var vw = stage.clientWidth;
-        var gutter = Math.min(40, Math.max(16, vw * 0.045));
-        var s0 = Math.min(1120, vw - 2 * gutter) / vw;
-        var headerH = header ? header.offsetHeight : 0;
-        var range = Math.max(1, stageTop - headerH);
-        var p = Math.min(1, Math.max(0, window.scrollY / range));
-        p = p * p * (3 - 2 * p); // ease in and out
-        var s = s0 + (1 - s0) * p;
-        stageFrame.style.setProperty("--s", s.toFixed(4));
-        stageFrame.style.setProperty("--r", (28 * (1 - p) / s).toFixed(2) + "px");
-        stage.style.setProperty("--p", p.toFixed(3));
-        stage.classList.toggle("open", p > 0.98);
-      };
-      var request = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(paint); } };
-      root.classList.add("stage-zoom");
-      measure(); paint();
-      window.addEventListener("scroll", request, { passive: true });
-      window.addEventListener("resize", function () { measure(); request(); });
-      window.addEventListener("load", function () { measure(); request(); });
+      heroVideo.addEventListener("playing", function () { heroVideo.classList.add("ready"); });
+      if (heroPause) heroPause.addEventListener("click", function () {
+        heroUserPaused = !heroUserPaused;
+        heroPause.setAttribute("aria-pressed", heroUserPaused ? "true" : "false");
+        heroPause.querySelector(".visually-hidden").textContent = heroUserPaused ? "Play the background film" : "Pause the background film";
+        heroSync();
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          heroSeen = entries[entries.length - 1].isIntersecting; heroSync();
+        }, { threshold: 0.05 }).observe(heroVideo.closest(".hero") || heroVideo);
+      }
+      if (desktopQuery) {
+        if (desktopQuery.addEventListener) desktopQuery.addEventListener("change", heroSync);
+        else if (desktopQuery.addListener) desktopQuery.addListener(heroSync);
+      }
+      heroSync();
+    }
+
+    // Header: highlight the section you're reading.
+    var spy = document.querySelectorAll('.nav-links a[href^="#"]');
+    if (spy.length && "IntersectionObserver" in window) {
+      var spyMap = [];
+      for (var si = 0; si < spy.length; si++) {
+        var target = document.getElementById(spy[si].getAttribute("href").slice(1));
+        if (target) spyMap.push({ link: spy[si], el: target });
+      }
+      var spyOn = {};
+      var spyIo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { spyOn[e.target.id] = e.isIntersecting; });
+        var current = null;
+        for (var k = 0; k < spyMap.length; k++) if (spyOn[spyMap[k].el.id]) current = spyMap[k].link;
+        for (var m = 0; m < spyMap.length; m++) spyMap[m].link.classList.toggle("active", spyMap[m].link === current);
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      for (var sj = 0; sj < spyMap.length; sj++) spyIo.observe(spyMap[sj].el);
     }
 
     // Gentle reveal as sections come into view.

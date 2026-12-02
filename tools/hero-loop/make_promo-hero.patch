@@ -1,0 +1,68 @@
+--- a/Design/AppStore/make_promo.py
++++ b/Design/AppStore/make_promo.py
+@@ -96,9 +96,9 @@
+ 
+ 
+ def font(path, size, weight):
+-    f = ImageFont.truetype(path, size)
+-    f.set_variation_by_name(weight)
+-    return f
++    # Web hero render (cloud): Inter stands in for SF Pro, which only exists on the Mac.
++    names = {"Regular": "Regular", "Medium": "Medium", "Semibold": "SemiBold", "Bold": "Bold"}
++    return ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{names.get(weight, 'Regular')}.otf", size)
+ 
+ 
+ def faded(im, a):
+@@ -534,6 +534,15 @@
+ # MARK: - Encoding
+ 
+ def encoder_command(out_path, music, story):
++    if os.environ.get("MASTER_1080"):
++        # Web hero master: video only, scaled to 1080p from the 4K drawing, near-lossless.
++        return ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
++                "-i", "-", "-vf", "scale=1920:1080:flags=lanczos,format=yuv420p", "-c:v", "libx264", "-preset", "medium",
++                "-crf", "10", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", out_path]
++    return _encoder_command(out_path, music, story)
++
++
++def _encoder_command(out_path, music, story):
+     """Raw frames in on stdin, H.264 out. Promo and landscape: 4K masters (high-quality CRF, capped at 60 Mb/s,
+     48 kHz AAC 320 kb/s). App Store preview: scaled down to Apple's 886 x 1920 and kept inside Apple's limits
+     (H.264 High, 12 Mb/s, AAC 256 kb/s at 44.1 kHz). BT.709 colour, tagged, so players show the app's colours."""
+@@ -567,7 +576,7 @@
+     S = int(os.environ.get("CC_SCALE", "2"))
+     W, H = LW * S, LH * S
+     BEAT, T0, END = 0.5, spec["t0"], spec["end"]               # "The Ten AM Pace", 120 BPM
+-    SCREEN_W = px(spec["screen"])
++    SCREEN_W = px(int(os.environ.get("HERO_SCREEN", spec["screen"])))
+     SCREEN_H = int(SCREEN_W * 2868 / 1320)
+     story = "preview" if layout == "preview" else "promo"
+     portrait = LH > LW
+@@ -578,7 +587,7 @@
+     if portrait:
+         PHONE_CX, PHONE_TOP = W / 2, H - px(74) - phone.height
+     else:
+-        PHONE_CX, PHONE_TOP = px(1330), (H - phone.height) / 2 - px(8)
++        PHONE_CX, PHONE_TOP = px(1330), (H - phone.height) / 2 - px(8) + px(int(os.environ.get("HERO_DY", "0")))
+     RISE = H - PHONE_TOP + px(80)            # far enough to start the phone just below the frame
+     ks = LW / 1080 if portrait else 1.0      # layout scale (promo 1, preview 0.82)
+     TEXT_LEFT = 170                          # landscape text column
+@@ -610,6 +619,8 @@
+ 
+     def show(caption, canvas, t, out=None, top=150):
+         """Titles above the phone (portrait) or in the column on the left, centred top to bottom (landscape)."""
++        if os.environ.get("NO_CAPTIONS"):
++            return
+         if portrait:
+             caption.draw(canvas, t, px(top), out=out)
+         else:
+@@ -738,7 +749,8 @@
+                 PHONE_TOP + px(140) + i * px(168))
+ 
+     only = [float(v) for v in os.environ.get("ONLY_T", "").split(",") if v]
+-    indices = range(int(END * FPS)) if not only else [int(v * FPS) for v in only]
++    t_from, t_to = (float(v) for v in os.environ.get("T_RANGE", f"0,{END}").split(","))
++    indices = range(int(round(t_from * FPS)), int(round(t_to * FPS))) if not only else [int(v * FPS) for v in only]
+     frames_dir = os.path.join(work, f"{layout}{'_frameless' if frameless else ''}_frames")
+     if only:
+         os.makedirs(frames_dir, exist_ok=True)

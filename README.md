@@ -11,11 +11,12 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `support.html`, `privacy.html`, `terms.html` | Support and policy pages |
 | `404.html` | "Page not found" page |
 | `assets/site.css` | All styles. Colours and type mirror the app's design tokens (`CCTheme.swift`) |
-| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film (on computers: the hero film that opens to full width as you scroll, and the full-window player), fades sections in, pauses off-screen animation |
+| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, highlights the header link for the section on screen, plays the film (on computers: the silent background loop behind the hero, and the full-window player), fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
 | `assets/img/scenes/`, `assets/img/brand/` | The app's own landscapes, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
-| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, a full-HD muted loop for the desktop hero (`carecalendar-film-hero.mp4`, with `film-poster-hero.webp` as its first frame), and posters |
+| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, the silent background loop behind the desktop hero (`carecalendar-hero-loop.mp4`, with `hero-loop-poster.webp` as its first frame), and posters |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
+| `tools/hero-loop/` | How the hero background loop is made (see below) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
 ## Page addresses
@@ -62,8 +63,6 @@ full-quality masters in `App Store Mockups/Videos`:
 ffmpeg -i wide.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film-wide.mp4
 ffmpeg -i wide.mp4 -an -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-wide-preview.mp4
 ffmpeg -ss 49.5 -i wide.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-wide.webp
-ffmpeg -i wide.mp4 -an -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-hero.mp4
-ffmpeg -i assets/video/carecalendar-film-hero.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-hero.webp
 # vertical: "Promo video 4K (2160x3840).mp4"
 ffmpeg -i tall.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film.mp4
 ffmpeg -i tall.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
@@ -72,3 +71,30 @@ ffmpeg -ss 49.5 -i tall.mp4 -frames:v 1 -vf scale=1080:1920:flags=lanczos -c:v l
 
 Then bump the `?v=` tag on the video, preview and poster paths in `index.html`.
 Update the length in `index.html` ("58 seconds") if it changes.
+
+## Hero background loop
+
+On computers (901 px and wider) the hero plays `assets/video/carecalendar-hero-loop.mp4` silently behind the headline,
+like apple.com. It is the promo film without its titles, with the phone a little smaller and lower so it clears the
+header, cut into a 45-second loop that runs from the survey to the fanned phones and fades back to the start.
+`site.js` only loads it on a computer, when the hero is on screen, and not when the visitor asks for reduced motion or
+data saving; it pauses when the hero scrolls away or the full-window player opens, and a pause button sits bottom right.
+Phones and tablets keep the still phones and never download it.
+
+To re-render it, apply `tools/hero-loop/make_promo-hero.patch` to a copy of `Design/AppStore/make_promo.py` from the
+app repo (it adds `NO_CAPTIONS`, `HERO_SCREEN`, `HERO_DY`, `T_RANGE` and `MASTER_1080`; it also swaps SF Pro for Inter
+so it runs off the Mac, which you can drop on a Mac), render the four chunks in parallel, then build the loop:
+
+```bash
+for r in 6.0,17.5 17.5,29.0 29.0,40.5 40.5,52.0; do i=$((i+1))
+  NO_CAPTIONS=1 MASTER_1080=1 HERO_SCREEN=340 HERO_DY=28 T_RANGE=$r \
+    python3 make_promo.py landscape x sessionB.mp4 x assets/levothyroxine-bottle.jpg silence.mp3 work out/h$i.mp4 &
+done; wait
+bash tools/hero-loop/build_loop.sh out
+cp out/loop.mp4 assets/video/carecalendar-hero-loop.mp4
+ffmpeg -i assets/video/carecalendar-hero-loop.mp4 -frames:v 1 -c:v libwebp -quality 80 assets/video/hero-loop-poster.webp
+```
+
+Then bump the `?v=` tag on the loop and its poster in `index.html` (the `<video data-src>`, the preload link, and the
+poster path in `site.css`).
+

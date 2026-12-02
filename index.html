@@ -15,9 +15,9 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp" media="(max-width: 900px)">
-  <link rel="preload" href="/assets/video/film-poster-hero.webp" as="image" type="image/webp" media="(min-width: 901px)">
-  <link rel="stylesheet" href="/assets/site.css?v=20261202i">
-  <script src="/assets/site.js?v=20261202i"></script>
+  <link rel="preload" href="/assets/video/hero-loop-poster.webp?v=1" as="image" type="image/webp" media="(min-width: 901px)">
+  <link rel="stylesheet" href="/assets/site.css?v=20261202k">
+  <script src="/assets/site.js?v=20261202k"></script>
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CareCalendar">
@@ -68,7 +68,7 @@
 
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="28" height="28"><span>CareCalendar</span></a>
+      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="30" height="30"><span>CareCalendar</span></a>
       <ul class="nav-links" id="site-menu">
         <li><a href="#film">Watch</a></li>
         <li><a href="#plan">Features</a></li>
@@ -77,7 +77,7 @@
         <li><a href="/support">Support</a></li>
       </ul>
       <div class="nav-end">
-        <a class="btn btn-small" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
+        <a class="btn-nav" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false"><span class="visually-hidden">Menu</span><i></i><i></i></button>
       </div>
     </nav>
@@ -87,6 +87,11 @@
 
     <!-- Hero: the app's own time-of-day landscape -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- Computers: the film plays silently behind the headline (site.js starts it; a still shows until it does). -->
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" muted loop playsinline preload="none" width="1920" height="1080"
+               data-hero-video data-src="/assets/video/carecalendar-hero-loop.mp4?v=1"></video>
+      </div>
       <div class="hero-land" aria-hidden="true"></div>
       <div class="wrap hero-copy">
         <p class="eyebrow">CareCalendar for iPhone</p>
@@ -103,6 +108,11 @@
         </div>
         <p class="store-note">Free for iPhone · Requires iOS 17 or later</p>
       </div>
+      <button class="hero-pause" type="button" data-hero-pause hidden aria-pressed="false">
+        <span class="visually-hidden">Pause the background film</span>
+        <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>
+        <svg class="i-resume" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+      </button>
 
       <div class="hero-visual">
         <figure class="phone side left">
@@ -129,28 +139,6 @@
         </div>
       </div>
 
-      <!-- Computers: the film is the hero. A silent loop that opens to the full width of the window
-           as you scroll; "Watch the film" plays it with sound in a full-window player (site.js). -->
-      <div class="hero-stage" data-stage>
-        <div class="film-frame stage-frame" data-film data-theater>
-          <video src="/assets/video/carecalendar-film-wide.mp4?v=15" controls playsinline preload="none" width="1920" height="1080"
-                 poster="/assets/video/film-poster-hero.webp?v=15" aria-label="The CareCalendar film"
-                 data-still="/assets/video/film-poster-wide.webp?v=15"
-                 data-wide="/assets/video/carecalendar-film-wide.mp4?v=15"
-                 data-wide-preview="/assets/video/carecalendar-film-hero.mp4?v=15">
-            <a href="/assets/video/carecalendar-film-wide.mp4">Download the CareCalendar film (MP4)</a>
-          </video>
-          <button class="film-play" type="button" data-play hidden>
-            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
-            Watch the film <span class="film-time">0:58</span>
-          </button>
-          <button class="film-pause" type="button" data-pause hidden aria-pressed="false">
-            <span class="visually-hidden">Pause the preview</span>
-            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>
-            <svg class="i-resume" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
-          </button>
-        </div>
-      </div>
     </section>
 
     <!-- The film: a sheet over the landscape, like the app's Home.
@@ -264,10 +252,10 @@
             <h2 id="careai-title">Your plan, in plain words.</h2>
             <p class="lede">Turn on CareAI for a short daily briefing: what to do first, why it matters for you, and which tests can share one visit. It stays off until you've read exactly what it shares.</p>
             <ul class="ai-gets">
-              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-lightbulb"/></svg></span><span><strong>A daily briefing</strong><span>What matters most in your plan right now, and why.</span></span></li>
-              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-calendar-days"/></svg></span><span><strong>Visits planned for you</strong><span>Screenings grouped so one appointment covers several.</span></span></li>
-              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span><span><strong>Notes on your medicines</strong><span>Interactions and timing worth knowing about.</span></span></li>
-              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-message-circle-question"/></svg></span><span><strong>Questions for your doctor</strong><span>A short list to bring to your next visit.</span></span></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-lightbulb"/></svg></span><div class="item-text"><strong>A daily briefing</strong><p>What matters most in your plan right now, and why.</p></div></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-calendar-days"/></svg></span><div class="item-text"><strong>Visits planned for you</strong><p>Screenings grouped so one appointment covers several.</p></div></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span><div class="item-text"><strong>Notes on your medicines</strong><p>Interactions and timing worth knowing about.</p></div></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-message-circle-question"/></svg></span><div class="item-text"><strong>Questions for your doctor</strong><p>A short list to bring to your next visit.</p></div></li>
             </ul>
           </div>
 
@@ -275,7 +263,7 @@
             <article class="ai-card" aria-label="Example of a CareAI daily briefing for the sample user">
               <div class="ai-head">
                 <span class="tile sm ai" aria-hidden="true"><svg class="ic"><use href="#i-sparkles"/></svg></span>
-                <div><strong>Today's briefing</strong><span>By CareAI · updated 9:32 AM</span></div>
+                <div class="ai-by"><strong>Today's briefing</strong><small>By CareAI · updated 9:32 AM</small></div>
               </div>
               <p class="ai-title">Two visits this month cover most of your plan.</p>
               <p class="ai-sum">Your mammogram is booked. Ask for your cholesterol and blood sugar tests in one fasting blood draw at your check-up.</p>
@@ -427,10 +415,10 @@
         </ul>
 
         <ul class="also">
-          <li class="reveal"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></span><span><strong>Your readings</strong><span>Log blood pressure, glucose, weight and more, with a flag when one looks unusual.</span></span></li>
-          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-flask-conical"/></svg></span><span><strong>Screening history</strong><span>Record results and dates so your next due date is always right.</span></span></li>
-          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-syringe"/></svg></span><span><strong>Vaccines included</strong><span>Recommended shots sit in your plan next to your screenings.</span></span></li>
-          <li class="reveal d2"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-compass"/></svg></span><span><strong>A one-minute tour</strong><span>A short guided tour shows where everything is the first time you open it.</span></span></li>
+          <li class="reveal"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></span><div class="item-text"><strong>Your readings</strong><p>Log blood pressure, glucose, weight and more, with a flag when one looks unusual.</p></div></li>
+          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-flask-conical"/></svg></span><div class="item-text"><strong>Screening history</strong><p>Record results and dates so your next due date is always right.</p></div></li>
+          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-syringe"/></svg></span><div class="item-text"><strong>Vaccines included</strong><p>Recommended shots sit in your plan next to your screenings.</p></div></li>
+          <li class="reveal d2"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-compass"/></svg></span><div class="item-text"><strong>A one-minute tour</strong><p>A short guided tour shows where everything is the first time you open it.</p></div></li>
         </ul>
       </div>
     </section>
