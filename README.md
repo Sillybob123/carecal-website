@@ -97,15 +97,15 @@ full-quality masters in `App Store Mockups/Videos`:
 # wide: "Promo video landscape for website (1920x1080).mp4"
 ffmpeg -i wide.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film-wide.mp4
 ffmpeg -i wide.mp4 -an -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-wide-preview.mp4
-ffmpeg -ss 49.5 -i wide.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-wide.webp
+ffmpeg -ss 42 -i wide.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-wide.webp
 # vertical: "Promo video 4K (2160x3840).mp4"
 ffmpeg -i tall.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film.mp4
 ffmpeg -i tall.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
-ffmpeg -ss 49.5 -i tall.mp4 -frames:v 1 -vf scale=1080:1920:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
+ffmpeg -ss 42 -i tall.mp4 -frames:v 1 -vf scale=1080:1920:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
 ```
 
 Then bump the `?v=` tag on the video, preview and poster paths in `index.html`.
-Update the length in `index.html` ("58 seconds") if it changes.
+If the length changes, update `duration` in the VideoObject structured data in `index.html` (now `PT52S`). The posters are taken at 42 s, on the "All your health, in one app" shot.
 
 ## Hero background loop
 

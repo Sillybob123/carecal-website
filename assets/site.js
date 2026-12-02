@@ -189,7 +189,7 @@
       return null;
     };
     if (films.length || theater) {
-      // Play buttons outside a frame ("Play with sound" beside the film).
+      // Play buttons outside a frame ("Play video" beside the film).
       var outer = document.querySelectorAll("[data-play]");
       for (var q = 0; q < outer.length; q++) {
         if (outer[q].closest("[data-film]")) continue;
