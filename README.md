@@ -45,7 +45,7 @@ GitHub Pages tells browsers to cache files for up to 10 minutes. When you change
 ```bash
 ffmpeg -i promo.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k assets/video/carecalendar-film.mp4
 ffmpeg -i promo.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
-ffmpeg -ss 50.5 -i promo.mp4 -frames:v 1 -vf scale=720:1280:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
+ffmpeg -ss 49.4 -i promo.mp4 -frames:v 1 -vf scale=720:1280:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
 ```
 
 Update the length in `index.html` ("58 seconds") if it changes.
