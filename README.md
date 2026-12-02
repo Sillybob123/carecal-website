@@ -35,6 +35,11 @@ Each page sets a Content-Security-Policy in a `<meta>` tag: only files from this
 badge is stored here too, because Apple's hotlinked badge now redirects to another address. Inline `style="..."` attributes and inline scripts are blocked, so add styles to
 `assets/site.css` and code to `assets/site.js`.
 
+## Caching
+
+GitHub Pages tells browsers to cache files for up to 10 minutes. When you change `assets/site.css` or
+`assets/site.js`, bump the `?v=` tag on their links in every page so visitors get the new file at once.
+
 ## Swapping the promo film
 
 ```bash
