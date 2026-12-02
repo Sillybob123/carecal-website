@@ -13,10 +13,17 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `assets/site.css` | All styles. Colours and type mirror the app's design tokens (`CCTheme.swift`) |
 | `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film, fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
-| `assets/img/scenes/`, `assets/img/icons/`, `assets/img/brand/` | The app's own landscapes, illustrated icons, CareAI orb, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
+| `assets/img/scenes/`, `assets/img/brand/` | The app's own landscapes, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
 | `assets/video/` | The promo film (720 × 1280, with sound), a small muted preview that loops while the film is on screen, and the poster |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
+
+## Icons
+
+Icons are [Lucide](https://lucide.dev) line icons (ISC licence, see `assets/LICENSE-lucide.txt`), drawn at a 1.75 stroke
+inside soft tinted tiles: `<span class="tile lg coral"><svg class="ic"><use href="#i-pill"/></svg></span>`.
+Each page carries a hidden `<svg class="sprite">` near the top of `<body>` with a `<symbol id="i-NAME">` for every icon
+it uses. To add one, copy the inner shapes of `icons/NAME.svg` from the `lucide-static` package into a new symbol there.
 
 ## Rules for images
 

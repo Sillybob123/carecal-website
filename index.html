@@ -15,8 +15,8 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/site.css?v=20261202d">
-  <script src="/assets/site.js?v=20261202d"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261202e">
+  <script src="/assets/site.js?v=20261202e"></script>
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CareCalendar">
@@ -44,6 +44,25 @@
   </script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bell-ring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/> <path d="M4 2C2.8 3.7 2 5.7 2 8"/> <path d="M22 8c0-2.3-.8-4.3-2-6"/></symbol>
+    <symbol id="i-calendar-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/> <path d="M16 2v4"/> <rect width="18" height="18" x="3" y="4" rx="2"/> <path d="M3 10h18"/> <path d="m9 16 2 2 4-4"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/> <path d="M16 2v4"/> <rect width="18" height="18" x="3" y="4" rx="2"/> <path d="M3 10h18"/> <path d="M8 14h.01"/> <path d="M12 14h.01"/> <path d="M16 14h.01"/> <path d="M8 18h.01"/> <path d="M12 18h.01"/> <path d="M16 18h.01"/></symbol>
+    <symbol id="i-clipboard-pen-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/> <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.5"/> <path d="M16 4h2a2 2 0 0 1 1.73 1"/> <path d="M8 18h1"/> <path d="M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/> <circle cx="12" cy="12" r="10"/></symbol>
+    <symbol id="i-flask-conical" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/> <path d="M8.5 2h7"/> <path d="M7 16h10"/></symbol>
+    <symbol id="i-heart-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/> <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/> <path d="M9 18h6"/> <path d="M10 22h4"/></symbol>
+    <symbol id="i-message-circle-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/> <path d="m8.5 8.5 7 7"/></symbol>
+    <symbol id="i-pill-bottle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11h-4a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h4"/> <path d="M6 7v13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7"/> <rect width="16" height="5" x="4" y="2" rx="1"/></symbol>
+    <symbol id="i-scan-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/> <path d="M17 3h2a2 2 0 0 1 2 2v2"/> <path d="M21 17v2a2 2 0 0 1-2 2h-2"/> <path d="M7 21H5a2 2 0 0 1-2-2v-2"/> <path d="M7 12h10"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/> <path d="M20 3v4"/> <path d="M22 5h-4"/> <path d="M4 17v2"/> <path d="M5 18H3"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4"/> <path d="m17 7 3-3"/> <path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/> <path d="m9 11 4 4"/> <path d="m5 19-3 3"/> <path d="m14 4 6 6"/></symbol>
+  </svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -153,19 +172,19 @@
         </div>
         <ol class="steps">
           <li class="step reveal">
-            <img class="clay" src="/assets/img/icons/icon-profile.webp" alt="" width="84" height="84" loading="lazy">
+            <span class="tile lg" aria-hidden="true"><svg class="ic"><use href="#i-clipboard-pen-line"/></svg></span>
             <p class="step-num">Step 1</p>
             <h3>Take a few calm minutes</h3>
             <p>A short survey about you, your health and your family history. About 2 to 3 minutes, mostly yes or no, and you can skip anything you'd rather not answer.</p>
           </li>
           <li class="step reveal d1">
-            <img class="clay" src="/assets/img/icons/icon-plan.webp" alt="" width="84" height="84" loading="lazy">
+            <span class="tile lg" aria-hidden="true"><svg class="ic"><use href="#i-calendar-check"/></svg></span>
             <p class="step-num">Step 2</p>
             <h3>Get your personal plan</h3>
             <p>Every screening recommended for you, how often you need it, when it's due and why it applies to you, with the most urgent first.</p>
           </li>
           <li class="step reveal d2">
-            <img class="clay" src="/assets/img/icons/icon-reminders.webp" alt="" width="84" height="84" loading="lazy">
+            <span class="tile lg" aria-hidden="true"><svg class="ic"><use href="#i-bell-ring"/></svg></span>
             <p class="step-num">Step 3</p>
             <h3>Let CareCalendar keep track</h3>
             <p>Reminders for doses, refills, visits and screenings, all on one calendar, so the next step is always clear.</p>
@@ -178,7 +197,7 @@
     <section class="chapter" id="plan" aria-labelledby="plan-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy reveal">
-          <img class="clay" src="/assets/img/icons/health-heart.webp" alt="" width="88" height="88" loading="lazy">
+          <span class="tile lg" aria-hidden="true"><svg class="ic"><use href="#i-heart-pulse"/></svg></span>
           <p class="eyebrow">Your screening plan</p>
           <h2 id="plan-title">Know what you need, and why.</h2>
           <p class="lede">Your answers about age, health, family history and lifestyle become a preventive plan matched to guidelines from the USPSTF, the American Cancer Society and the CDC.</p>
@@ -208,22 +227,22 @@
       <div class="wrap">
         <div class="ai-grid">
           <div class="reveal">
-            <img class="ai-orb" src="/assets/img/brand/careai-orb.webp" alt="" width="76" height="76" loading="lazy">
+            <span class="tile lg lavender" aria-hidden="true"><svg class="ic"><use href="#i-sparkles"/></svg></span>
             <p class="eyebrow">CareAI · optional</p>
             <h2 id="careai-title">Your plan, in plain words.</h2>
             <p class="lede">Turn on CareAI for a short daily briefing: what to do first, why it matters for you, and which tests can share one visit. It stays off until you've read exactly what it shares.</p>
             <ul class="ai-gets">
-              <li><img src="/assets/img/icons/icon-tip.webp" alt="" width="44" height="44" loading="lazy"><span><strong>A daily briefing</strong><span>What matters most in your plan right now, and why.</span></span></li>
-              <li><img src="/assets/img/icons/icon-appointments.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Visits planned for you</strong><span>Screenings grouped so one appointment covers several.</span></span></li>
-              <li><img src="/assets/img/icons/icon-medication.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Notes on your medicines</strong><span>Interactions and timing worth knowing about.</span></span></li>
-              <li><img src="/assets/img/icons/icon-health-data.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Questions for your doctor</strong><span>A short list to bring to your next visit.</span></span></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-lightbulb"/></svg></span><span><strong>A daily briefing</strong><span>What matters most in your plan right now, and why.</span></span></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-calendar-days"/></svg></span><span><strong>Visits planned for you</strong><span>Screenings grouped so one appointment covers several.</span></span></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span><span><strong>Notes on your medicines</strong><span>Interactions and timing worth knowing about.</span></span></li>
+              <li><span class="tile sm lavender" aria-hidden="true"><svg class="ic"><use href="#i-message-circle-question"/></svg></span><span><strong>Questions for your doctor</strong><span>A short list to bring to your next visit.</span></span></li>
             </ul>
           </div>
 
           <div class="reveal d1">
             <article class="ai-card" aria-label="Example of a CareAI daily briefing for the sample user">
               <div class="ai-head">
-                <img src="/assets/img/brand/careai-orb.webp" alt="" width="40" height="40" loading="lazy">
+                <span class="tile sm ai" aria-hidden="true"><svg class="ic"><use href="#i-sparkles"/></svg></span>
                 <div><strong>Today's briefing</strong><span>By CareAI · updated 9:32 AM</span></div>
               </div>
               <p class="ai-title">Two visits this month cover most of your plan.</p>
@@ -260,12 +279,12 @@
     <section class="chapter flip" id="medications" aria-labelledby="meds-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy reveal">
-          <img class="clay" src="/assets/img/icons/icon-medication.webp" alt="" width="88" height="88" loading="lazy">
+          <span class="tile lg coral" aria-hidden="true"><svg class="ic"><use href="#i-pill"/></svg></span>
           <p class="eyebrow">Medications</p>
           <h2 id="meds-title">Never miss a dose.</h2>
           <p class="lede">A calm daily schedule for every medicine. Mark a dose taken, snooze it or skip it right from the reminder, and medicines due at the same time arrive together.</p>
           <div class="note">
-            <img src="/assets/img/icons/icon-reminders.webp" alt="" width="52" height="52" loading="lazy">
+            <span class="tile coral" aria-hidden="true"><svg class="ic"><use href="#i-bell-ring"/></svg></span>
             <div>
               <strong>Critical Alerts for the doses that matter</strong>
               <p>With your permission, reminders can sound even when your phone is on silent or in a Focus. Choose every medicine, high-priority ones only, or turn it off.</p>
@@ -292,7 +311,7 @@
     <section class="chapter" id="scan" aria-labelledby="scan-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy reveal">
-          <img class="clay" src="/assets/img/icons/icon-camera.webp" alt="" width="88" height="88" loading="lazy">
+          <span class="tile lg sky" aria-hidden="true"><svg class="ic"><use href="#i-scan-line"/></svg></span>
           <p class="eyebrow">Label scanning</p>
           <h2 id="scan-title">Snap the label. Skip the typing.</h2>
           <p class="lede">Take a photo of your prescription bottle and CareAI reads the medicine, dose, schedule, refills, prescriber and pharmacy. Check each detail, save, and your reminders and refill dates are set.</p>
@@ -319,7 +338,7 @@
     <section class="chapter flip" id="refills" aria-labelledby="refills-title">
       <div class="wrap chapter-grid">
         <div class="chapter-copy reveal">
-          <img class="clay" src="/assets/img/icons/icon-share.webp" alt="" width="88" height="88" loading="lazy">
+          <span class="tile lg" aria-hidden="true"><svg class="ic"><use href="#i-pill-bottle"/></svg></span>
           <p class="eyebrow">Refills</p>
           <h2 id="refills-title">Refills, sorted before you run out.</h2>
           <p class="lede">CareCalendar keeps count of what's left and reminds you before you run out. When it's time, it writes the request for you.</p>
@@ -340,7 +359,7 @@
                  alt="Ask for a refill: a ready-to-send message to Dr. Priya Shah asking for a new Lisinopril prescription, with Open in Mail and Copy message buttons.">
           </figure>
           <div class="glass chip-card refill-chip float floaty" aria-hidden="true">
-            <img class="clay-mini" src="/assets/img/icons/icon-reminders.webp" alt="" width="40" height="40" loading="lazy">
+            <span class="tile sm coral" aria-hidden="true"><svg class="ic"><use href="#i-bell"/></svg></span>
             <span><span class="k">Time to refill</span><strong>Lisinopril</strong>Runs out Dec 5 · 2 refills left</span>
           </div>
         </div>
@@ -376,10 +395,10 @@
         </ul>
 
         <ul class="also">
-          <li class="reveal"><img src="/assets/img/icons/icon-progress.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Your readings</strong><span>Log blood pressure, glucose, weight and more, with a flag when one looks unusual.</span></span></li>
-          <li class="reveal d1"><img src="/assets/img/icons/health-lab.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Screening history</strong><span>Record results and dates so your next due date is always right.</span></span></li>
-          <li class="reveal d1"><img src="/assets/img/icons/health-vaccine.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Vaccines included</strong><span>Recommended shots sit in your plan next to your screenings.</span></span></li>
-          <li class="reveal d2"><img src="/assets/img/icons/care-a-i-sparkles.webp" alt="" width="48" height="48" loading="lazy"><span><strong>A one-minute tour</strong><span>A short guided tour shows where everything is the first time you open it.</span></span></li>
+          <li class="reveal"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg></span><span><strong>Your readings</strong><span>Log blood pressure, glucose, weight and more, with a flag when one looks unusual.</span></span></li>
+          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-flask-conical"/></svg></span><span><strong>Screening history</strong><span>Record results and dates so your next due date is always right.</span></span></li>
+          <li class="reveal d1"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-syringe"/></svg></span><span><strong>Vaccines included</strong><span>Recommended shots sit in your plan next to your screenings.</span></span></li>
+          <li class="reveal d2"><span class="tile" aria-hidden="true"><svg class="ic"><use href="#i-compass"/></svg></span><span><strong>A one-minute tour</strong><span>A short guided tour shows where everything is the first time you open it.</span></span></li>
         </ul>
       </div>
     </section>
@@ -388,7 +407,7 @@
     <section class="section night" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap night-grid">
         <div class="reveal">
-          <img class="clay" src="/assets/img/icons/icon-privacy.webp" alt="" width="92" height="92" loading="lazy">
+          <span class="tile lg night" aria-hidden="true"><svg class="ic"><use href="#i-shield-check"/></svg></span>
           <p class="eyebrow">Privacy</p>
           <h2 id="privacy-title">Private by design.</h2>
           <p class="lede">Your health information is yours. CareCalendar is built to keep it that way, and to tell you plainly what happens to it. Read the full <a href="/privacy.html">Privacy Policy</a>.</p>

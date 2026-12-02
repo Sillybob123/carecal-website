@@ -145,6 +145,23 @@
       for (var g = 0; g < goos.length; g++) gio.observe(goos[g]);
     }
 
+    // Legal pages: highlight the section you're reading in "On this page".
+    var tocLinks = document.querySelectorAll(".toc a");
+    if (tocLinks.length && "IntersectionObserver" in window) {
+      var byId = {};
+      for (var t = 0; t < tocLinks.length; t++) byId[tocLinks[t].getAttribute("href").slice(1)] = tocLinks[t];
+      var setActive = function (id) {
+        for (var k in byId) byId[k].classList.toggle("active", k === id);
+      };
+      var visible = {};
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+        var secs = document.querySelectorAll(".legal-sec");
+        for (var s = 0; s < secs.length; s++) { if (visible[secs[s].id]) { setActive(secs[s].id); return; } }
+      }, { rootMargin: "-20% 0px -60% 0px" });
+      document.querySelectorAll(".legal-sec").forEach(function (sec) { tio.observe(sec); });
+    }
+
     // Keep the footer year current.
     var year = document.querySelector("[data-year]");
     if (year) year.textContent = String(new Date().getFullYear());
