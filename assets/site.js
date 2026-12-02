@@ -61,8 +61,18 @@
     var frame = document.querySelector("[data-film]");
     if (frame) {
       var video = frame.querySelector("video");
-      var fullSrc = video.getAttribute("src");
-      var previewSrc = video.getAttribute("data-preview");
+      var fullSrc, previewSrc;
+      // Wide cut on computers and tablets, vertical cut on phones.
+      var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+      var chooseCut = function () {
+        var cut = phoneQuery && phoneQuery.matches && video.getAttribute("data-tall") ? "tall" : "wide";
+        frame.classList.toggle("tall", cut === "tall");
+        fullSrc = video.getAttribute("data-" + cut) || video.getAttribute("src");
+        previewSrc = video.getAttribute("data-" + cut + "-preview");
+        var poster = video.getAttribute("data-" + cut + "-poster");
+        if (poster) video.setAttribute("poster", poster);
+      };
+      chooseCut();
       var pauseBtn = frame.querySelector("[data-pause]");
       var started = false;
       var userPaused = false;
@@ -78,11 +88,25 @@
 
       var safePlay = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
       var canPreview = previewSrc && !reduceMotion && !saveData && "IntersectionObserver" in window;
+      if (!canPreview) video.setAttribute("src", fullSrc);
+      var onScreen = false;
+      var cutChanged = function () {
+        if (started) return;
+        var hadSrc = !!video.getAttribute("src");
+        chooseCut();
+        if (!canPreview) { video.setAttribute("src", fullSrc); return; }
+        if (hadSrc) { video.src = previewSrc; if (onScreen && !userPaused) safePlay(); }
+      };
+      if (phoneQuery) {
+        if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", cutChanged);
+        else if (phoneQuery.addListener) phoneQuery.addListener(cutChanged);
+      }
       if (canPreview) {
         video.removeAttribute("src");
         if (pauseBtn) pauseBtn.hidden = false;
         var vio = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
+            onScreen = e.isIntersecting;
             if (started) return;
             if (e.isIntersecting && !userPaused) {
               if (!video.getAttribute("src")) { video.preload = "auto"; video.src = previewSrc; }

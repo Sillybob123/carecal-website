@@ -15,8 +15,8 @@
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/site.css?v=20261202g">
-  <script src="/assets/site.js?v=20261202g"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=20261202h">
+  <script src="/assets/site.js?v=20261202h"></script>
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CareCalendar">
@@ -129,13 +129,14 @@
       </div>
     </section>
 
-    <!-- The film: a sheet over the landscape, like the app's Home -->
+    <!-- The film: a sheet over the landscape, like the app's Home.
+         Wide cut on computers and tablets, vertical cut on phones (site.js picks). -->
     <section class="sheet film" id="film" aria-labelledby="film-title">
-      <div class="wrap film-grid">
-        <div class="film-copy reveal">
+      <div class="wrap">
+        <div class="film-head reveal">
           <p class="eyebrow">The film</p>
           <h2 id="film-title">See CareCalendar in one minute.</h2>
-          <p class="lede" id="film-desc">Follow Maya, a sample user, from a two-minute survey to her screening plan, a scanned prescription, dose reminders, a refill request and her calendar.</p>
+          <p class="lede" id="film-desc">Follow Maya, a sample user, from a two-minute survey to her screening plan, a scanned prescription, dose reminders, a refill request and her appointments.</p>
           <div class="film-actions">
             <button class="btn btn-play" type="button" data-play hidden>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
@@ -146,8 +147,15 @@
         </div>
         <div class="film-visual reveal d1">
           <div class="film-frame" data-film>
-            <video src="/assets/video/carecalendar-film.mp4?v=14" data-preview="/assets/video/carecalendar-film-preview.mp4?v=14" controls playsinline preload="none" poster="/assets/video/film-poster.webp?v=14" aria-describedby="film-desc" width="720" height="1280">
-              <a href="/assets/video/carecalendar-film.mp4">Download the CareCalendar film (MP4)</a>
+            <video src="/assets/video/carecalendar-film-wide.mp4?v=15" controls playsinline preload="none"
+                   poster="/assets/video/film-poster-wide.webp?v=15" aria-describedby="film-desc" width="1920" height="1080"
+                   data-wide="/assets/video/carecalendar-film-wide.mp4?v=15"
+                   data-wide-preview="/assets/video/carecalendar-film-wide-preview.mp4?v=15"
+                   data-wide-poster="/assets/video/film-poster-wide.webp?v=15"
+                   data-tall="/assets/video/carecalendar-film.mp4?v=15"
+                   data-tall-preview="/assets/video/carecalendar-film-preview.mp4?v=15"
+                   data-tall-poster="/assets/video/film-poster.webp?v=15">
+              <a href="/assets/video/carecalendar-film-wide.mp4">Download the CareCalendar film (MP4)</a>
             </video>
             <button class="film-play" type="button" data-play hidden>
               <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>

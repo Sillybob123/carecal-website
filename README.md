@@ -14,7 +14,7 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film, fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
 | `assets/img/scenes/`, `assets/img/brand/` | The app's own landscapes, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
-| `assets/video/` | The promo film (720 × 1280, with sound), a small muted preview that loops while the film is on screen, and the poster |
+| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, and posters |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
@@ -54,10 +54,19 @@ GitHub Pages tells browsers to cache files for up to 10 minutes. When you change
 
 ## Swapping the promo film
 
+The site plays the wide cut (16:9) on computers and tablets and the vertical cut (9:16) on phones. Encode from the
+full-quality masters in `App Store Mockups/Videos`:
+
 ```bash
-ffmpeg -i promo.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k assets/video/carecalendar-film.mp4
-ffmpeg -i promo.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
-ffmpeg -ss 49.4 -i promo.mp4 -frames:v 1 -vf scale=720:1280:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
+# wide: "Promo video landscape for website (1920x1080).mp4"
+ffmpeg -i wide.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film-wide.mp4
+ffmpeg -i wide.mp4 -an -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-wide-preview.mp4
+ffmpeg -ss 49.5 -i wide.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-wide.webp
+# vertical: "Promo video 4K (2160x3840).mp4"
+ffmpeg -i tall.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film.mp4
+ffmpeg -i tall.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
+ffmpeg -ss 49.5 -i tall.mp4 -frames:v 1 -vf scale=1080:1920:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
 ```
 
+Then bump the `?v=` tag on the video, preview and poster paths in `index.html`.
 Update the length in `index.html` ("58 seconds") if it changes.
