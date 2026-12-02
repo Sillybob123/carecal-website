@@ -1124,6 +1124,171 @@ html { scrollbar-gutter: stable; }
   .legal-switch a { padding: 8px 13px; font-size: .86rem; }
 }
 
+/* Phones (734 px and narrower) --------------------------------------------------
+   Plain and calm, like a product page on apple.com: a simple full-width bar, sections that alternate
+   between the warm canvas and white, sentence-case labels, no decorative icon tiles or drifting shapes,
+   and grouped lists (one rounded panel with hairlines between rows, like iOS Settings) in place of
+   stacks of bordered cards. Computers and tablets keep their own layout above. */
+@media (max-width: 734px) {
+  :root { --gutter: 22px; --nav-top: 0px; --nav-h: 52px; }
+  body { line-height: 1.47; letter-spacing: -.011em; }
+  h1 { font-size: 2.5rem; line-height: 1.07; letter-spacing: -.022em; }
+  h2 { font-size: 2rem; line-height: 1.12; letter-spacing: -.018em; }
+  h3 { font-size: 1.1875rem; }
+  .lede { font-size: 1.0625rem; line-height: 1.5; }
+  h2 + .lede, .section-head .lede, .chapter-copy .lede, .film .lede { margin-top: 14px; }
+  .eyebrow { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; text-transform: none; margin-bottom: 8px; }
+
+  /* No decoration: the shapes, washes and icon tiles go; the content stays. */
+  .goo, .film-visual::before, .careai-band::before { display: none; }
+  .chapter-copy > .tile, .careai-band .tile.lg, .night .tile.lg, .step .tile,
+  .ai-gets .tile, .also .tile, .note > .tile, .help-grid .tile, .short-grid .tile, .legal-contact > .tile { display: none; }
+  .floaty { animation: none; }
+
+  /* Header: a plain translucent bar across the top, like apple.com */
+  .site-header { padding-top: 0; }
+  .nav {
+    width: 100%; height: var(--nav-h); padding: 0 8px 0 var(--gutter); gap: 10px; border-radius: 0;
+    background: color-mix(in srgb, var(--canvas) 78%, transparent);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent);
+  }
+  .site-header.scrolled .nav, .site-header.open .nav { background: color-mix(in srgb, var(--canvas) 94%, transparent); }
+  .brand, .nav .brand { gap: 8px; font-size: 1.0625rem; }
+  .brand img { width: 26px; height: 26px; }
+  .btn-nav, .btn-nav:hover {
+    height: 30px; padding: 0 13px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+    font: 600 .8125rem/1 var(--font-text); box-shadow: none; filter: none;
+  }
+  .btn-nav svg { display: none; }
+  .js .menu-btn { width: 40px; height: 40px; border-radius: 10px; }
+  .site-header.open .nav-links {
+    position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h));
+    padding: 18px var(--gutter) 40px; border-radius: 0; background: var(--canvas); box-shadow: none; overflow-y: auto;
+  }
+  .site-header.open .nav-links li + li { border-top: 0; }
+  .site-header.open .nav-links a { padding: 9px 0; font: 700 1.75rem/1.2 var(--font-brand); letter-spacing: -.015em; color: var(--ink); }
+
+  /* Hero */
+  .hero { padding-top: calc(var(--header-h) + 44px); }
+  .hero .lede { margin-top: 16px; }
+  .hero-cta { flex-direction: column; gap: 16px; margin-top: 28px; }
+  .hero-cta .btn-watch, [data-tod] .hero-cta .btn-watch {
+    height: auto; padding: 0; gap: 6px; border: 0; border-radius: 0; background: none; box-shadow: none;
+    color: var(--accent); font: 500 1.0625rem/1.2 var(--font-text);
+  }
+  [data-tod="night"] .hero-cta .btn-watch { color: #9adbd1; }
+  .hero-cta .btn-watch:hover { transform: none; text-decoration: underline; }
+  .hero-cta .play-dot, [data-tod] .hero-cta .play-dot { width: auto; height: auto; border-radius: 0; background: none; color: inherit; }
+  .hero-cta .play-dot svg { width: 12px; height: 12px; }
+  .hero .store-note { margin-top: 18px; font-size: .8125rem; }
+  .hero-visual { --main: min(264px, 68vw); margin-top: 44px; padding-bottom: 56px; }
+  .hero-visual .phone.side { display: none; }
+  .hero-notify { bottom: 80px; }
+
+  /* Rhythm: sections alternate between the canvas and white, with the same spacing everywhere. */
+  .sheet { margin-top: -28px; border-radius: 28px 28px 0 0; padding-top: 56px; padding-bottom: 32px; }
+  .section, .chapter { padding-block: 64px; }
+  .how { padding-top: 40px; }
+  #plan, #medications, #refills { background: var(--surface); }
+  .section-head, .section-head.center { text-align: left; margin-inline: 0; margin-bottom: 28px; }
+  .chapter-grid, .night-grid { gap: 8px; }
+  .ai-grid { gap: 32px; }
+  .chapter-visual { padding: 40px 0 8px; }
+  .chapter-visual .phone { --w: min(264px, 68vw); }
+  .chapter-visual .phone.back { display: none; }
+  .chapter-visual .bottle { left: 0; bottom: 5%; width: 108px; border-width: 4px; border-radius: 16px; }
+  .chapter-visual .phone.front-shift, .chapter.flip .chapter-visual .phone.front-shift, #scan .chapter-visual .phone.front-shift { transform: none; }
+
+  /* Grouped lists */
+  .steps, .ai-gets, .ai-facts, .also, .help-grid { gap: 0; background: var(--surface); border-radius: 20px; overflow: hidden; }
+  .steps > li, .ai-gets > li, .ai-fact, .also > li, .help-grid > li { position: relative; }
+  .steps > li + li::before, .ai-gets > li + li::before, .ai-fact + .ai-fact::before, .also > li + li::before, .help-grid > li + li::before {
+    content: ""; position: absolute; top: 0; left: 20px; right: 0; height: 1px; background: var(--hairline);
+  }
+  .step { display: block; padding: 20px 20px 22px; border: 0; border-radius: 0; background: none; }
+  .step-num { font: 600 .9375rem/1.2 var(--font-text); letter-spacing: 0; text-transform: none; color: var(--accent); margin-bottom: 4px; }
+  .step p { margin-top: 6px; font-size: 1rem; }
+  .ai-gets { margin-top: 26px; }
+  .ai-gets li { display: block; padding: 14px 20px 15px; }
+  .ai-gets strong { font-size: 1rem; }
+  .ai-gets p { font-size: .9375rem; }
+  .ai-facts { margin-top: 36px; }
+  .ai-fact { padding: 18px 20px 20px; border: 0; border-radius: 0; background: none; }
+  .ai-fact h3 { font-size: 1.0625rem; margin-bottom: 4px; }
+  .ai-fact p { font-size: .9375rem; }
+  .also { margin-top: 28px; }
+  .also li { display: block; padding: 15px 20px 16px; border: 0; border-radius: 0; background: none; }
+  .also strong { font-size: 1rem; }
+  .also p { font-size: .9375rem; }
+
+  /* The example CareAI briefing: the app's card, without the animated rainbow edge */
+  .ai-card { animation: none; border: 1px solid var(--hairline); background: var(--surface); box-shadow: var(--shadow-s); padding: 20px 18px 16px; }
+  .ai-card::before { display: none; }
+
+  /* Lists of points: plain rows between hairlines */
+  .ticks { gap: 0; margin-top: 24px; border-top: 1px solid var(--hairline); }
+  .ticks li { padding: 13px 0; padding-left: 0; border-bottom: 1px solid var(--hairline); }
+  .ticks li::before, .ticks li::after { display: none; }
+  .note { display: block; margin-top: 24px; padding: 18px 20px; border: 0; border-radius: 20px; background: var(--canvas); }
+  .note strong { font-family: var(--font-text); font-size: 1rem; }
+  .note p { font-size: .9375rem; }
+
+  /* Calendar, cycle and share: a swipeable gallery of plain cards */
+  .trio-card { border: 0; border-radius: 26px; padding: 30px 24px 0; }
+  .trio-card h3 { font-size: 1.3rem; }
+
+  /* Privacy */
+  .night { padding-bottom: 200px; }
+  .promises { gap: 0; background: rgba(255, 255, 255, .07); border-radius: 20px; overflow: hidden; margin-top: 24px; }
+  .promise { position: relative; padding: 18px 20px 20px; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .promise + .promise::before { content: ""; position: absolute; top: 0; left: 20px; right: 0; height: 1px; background: rgba(255, 255, 255, .12); }
+  .promise h3 { font-size: 1.0625rem; margin-bottom: 4px; }
+  .promise p { font-size: .9375rem; }
+
+  /* Questions */
+  .faq summary { padding: 18px 0; font: 600 1.0625rem/1.35 var(--font-text); letter-spacing: -.01em; }
+  .faq .answer { padding: 0 0 20px; font-size: 1rem; }
+
+  /* Last call to action */
+  .finale { padding-top: 72px; padding-bottom: 200px; }
+  .finale .store { margin-top: 28px; }
+
+  /* Footer: small grey type in Apple's order (the brand, the fine print, the links, the copyright) */
+  .site-footer { padding: 18px 0 30px; font-size: .75rem; line-height: 1.4; color: var(--ink-3); }
+  .site-footer .wrap { display: flex; flex-direction: column; }
+  .foot-top { display: contents; }
+  .site-footer .brand { order: 1; gap: 7px; padding-bottom: 14px; border-bottom: 1px solid var(--hairline); font-size: .875rem; }
+  .site-footer .brand img { width: 18px; height: 18px; }
+  .disclaimer { order: 2; margin-top: 14px; max-width: none; }
+  .disclaimer strong { color: var(--ink-2); font-weight: 600; }
+  .foot-links { order: 3; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); gap: 8px 0; }
+  .foot-links li { display: flex; align-items: center; }
+  .foot-links li + li::before { content: ""; width: 1px; height: 12px; margin: 0 10px; background: var(--hairline); }
+  .foot-links a { color: var(--ink-2); font-weight: 400; }
+  .legal { order: 4; margin-top: 12px; font-size: .75rem; }
+
+  /* Inner pages */
+  .page-hero, .legal-hero { padding-top: calc(var(--header-h) + 40px); }
+  .help-grid { margin-bottom: 40px; }
+  .help-grid a { display: block; padding: 15px 20px 16px; border: 0; border-radius: 0; background: none; }
+  .help-grid a:hover { transform: none; }
+  .short-version { border: 0; border-radius: 20px; }
+  .short-grid li { display: block; }
+  .legal-contact { display: block; border: 0; border-radius: 20px; }
+  .legal-contact .btn { margin-top: 16px; }
+  .sec-num { width: auto; height: auto; background: none; color: var(--ink-3); font-size: 1rem; }
+  .contact-card { border: 0; border-radius: 20px; }
+}
+
+/* Very small phones (iPhone SE 1st gen, 320 px): keep the header on one line. */
+@media (max-width: 359px) {
+  :root { --gutter: 18px; }
+  .nav { gap: 6px; padding-right: 4px; }
+  .site-header .brand { font-size: 1rem; gap: 7px; }
+  .site-header .brand img { width: 24px; height: 24px; }
+  .btn-nav, .btn-nav:hover { padding: 0 11px; font-size: .75rem; }
+}
+
 /* Reveal on scroll (only when JS is running and motion is welcome) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
