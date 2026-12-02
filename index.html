@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>CareCalendar · Your health, planned ahead</title>
-  <meta name="description" content="CareCalendar turns a few calm questions into your personal health plan: the screenings you need and why, medicine reminders, label scanning, refill requests and every visit in one place. Free on iPhone.">
+  <title>CareCalendar: Health Screening &amp; Medication Reminder App</title>
+  <meta name="description" content="Free iPhone app that builds your personal preventive care plan: the screenings you need and when, medication reminders, label scanning, refills and visits.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
@@ -13,6 +14,7 @@
   <link rel="canonical" href="https://carecal.org/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp" media="(max-width: 900px)">
   <link rel="preload" href="/assets/video/hero-loop-poster.webp?v=2" as="image" type="image/webp" media="(min-width: 901px)">
@@ -21,27 +23,195 @@
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CareCalendar">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://carecal.org/">
-  <meta property="og:title" content="CareCalendar · Your health, planned ahead">
-  <meta property="og:description" content="Screenings, medicines and visits, in one calm place. Free on iPhone.">
+  <meta property="og:title" content="CareCalendar: your health screenings, medicines and visits in one place">
+  <meta property="og:description" content="A free iPhone app that builds your preventive care plan from a few calm questions, reminds you of every dose and keeps every visit in one calendar.">
   <meta property="og:image" content="https://carecal.org/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The CareCalendar app on an iPhone in front of a soft landscape, with the words Your health, planned ahead.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CareCalendar: your health screenings, medicines and visits in one place">
+  <meta name="twitter:description" content="A free iPhone app that builds your preventive care plan from a few calm questions, reminds you of every dose and keeps every visit in one calendar.">
+  <meta name="twitter:image" content="https://carecal.org/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="The CareCalendar app on an iPhone in front of a soft landscape, with the words Your health, planned ahead.">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    "name": "CareCalendar",
-    "operatingSystem": "iOS 17 or later",
-    "applicationCategory": "HealthApplication",
-    "description": "A personal preventive care plan, medicine reminders, prescription label scanning, refill requests and a health calendar for iPhone.",
-    "url": "https://carecal.org/",
-    "downloadUrl": "https://apps.apple.com/us/app/carecal/id6751422803",
-    "image": "https://carecal.org/assets/icon-512.png",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://carecal.org/#organization",
+      "name": "CareCalendar",
+      "url": "https://carecal.org/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://carecal.org/assets/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://apps.apple.com/us/app/carecal/id6751422803"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://carecal.org/#website",
+      "url": "https://carecal.org/",
+      "name": "CareCalendar",
+      "alternateName": [
+        "CareCal",
+        "carecal.org"
+      ],
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://carecal.org/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://carecal.org/#webpage",
+      "url": "https://carecal.org/",
+      "name": "CareCalendar: Health Screening & Medication Reminder App",
+      "description": "Free iPhone app that builds your personal preventive care plan: the screenings you need and when, medication reminders, label scanning, refills and visits.",
+      "inLanguage": "en-US",
+      "dateModified": "2026-12-02",
+      "isPartOf": {
+        "@id": "https://carecal.org/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://carecal.org/assets/og-image.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "about": {
+        "@id": "https://carecal.org/#app"
+      },
+      "video": {
+        "@id": "https://carecal.org/#film"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://carecal.org/#app",
+      "name": "CareCalendar",
+      "alternateName": "CareCal",
+      "operatingSystem": "iOS",
+      "softwareRequirements": "Requires iOS 17 or later",
+      "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "Preventive care planner",
+      "description": "CareCalendar builds your personal preventive care plan from a short health survey: the screenings you need and why, reminders for every medicine, prescription label scanning, refill requests and every visit in one calendar.",
+      "url": "https://carecal.org/",
+      "downloadUrl": "https://apps.apple.com/us/app/carecal/id6751422803",
+      "installUrl": "https://apps.apple.com/us/app/carecal/id6751422803",
+      "image": "https://carecal.org/assets/icon-512.png",
+      "screenshot": [
+        "https://carecal.org/assets/img/screens/home.webp",
+        "https://carecal.org/assets/img/screens/screenings.webp",
+        "https://carecal.org/assets/img/screens/medications.webp",
+        "https://carecal.org/assets/img/screens/scan.webp",
+        "https://carecal.org/assets/img/screens/calendar.webp",
+        "https://carecal.org/assets/img/screens/refills.webp"
+      ],
+      "featureList": [
+        "A personal screening plan from published guidelines (USPSTF, American Cancer Society, CDC)",
+        "Medication reminders with optional Critical Alerts",
+        "Prescription label scanning",
+        "Refill reminders and refill requests to your pharmacy or prescriber",
+        "Appointments and screenings in one calendar",
+        "Cycle tracking",
+        "Optional CareAI daily briefing, off until you turn it on"
+      ],
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://carecal.org/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "url": "https://apps.apple.com/us/app/carecal/id6751422803"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://carecal.org/#film",
+      "name": "See CareCalendar in one minute",
+      "description": "Follow Maya, a sample user, from a two-minute survey to her screening plan, a scanned prescription, dose reminders, a refill request and her appointments.",
+      "thumbnailUrl": [
+        "https://carecal.org/assets/video/film-poster-wide.webp"
+      ],
+      "contentUrl": "https://carecal.org/assets/video/carecalendar-film-wide.mp4",
+      "uploadDate": "2026-12-02T08:00:00-05:00",
+      "duration": "PT58S",
+      "inLanguage": "en",
+      "width": 1920,
+      "height": 1080,
+      "publisher": {
+        "@id": "https://carecal.org/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://carecal.org/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does CareCalendar cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CareCalendar is free to download on the App Store. It runs on iPhone with iOS 17 or later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the screening recommendations come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From published preventive care guidelines, including the U.S. Preventive Services Task Force (USPSTF), the American Cancer Society and the CDC. CareCalendar matches them to your age, sex, health history, family history and lifestyle. Guidelines are general. Your clinician knows your situation and has the final word."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to use CareAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CareAI is optional and stays off until you turn it on. Without it, CareCalendar still builds your full screening plan with its own rules on your phone, and every reminder works the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will reminders work when my phone is on silent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if you allow Critical Alerts. You can let every medicine reminder sound through silent mode and Focus, only the ones you mark as high priority, or none. You can change this any time in the app."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is CareCalendar a substitute for my doctor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CareCalendar helps you organize your care and remember what's next. It doesn't diagnose or treat anything. Always talk with a qualified healthcare provider about your health, and in an emergency call 911 or your local emergency number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I delete my data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can delete your account from inside the app at any time. This permanently removes your profile, reminders and the health information you entered from our servers. Need help? Contact support."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>

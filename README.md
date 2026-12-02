@@ -41,6 +41,17 @@ To swap a screen, export a 1320 × 2868 simulator capture and convert it:
 python3 -c "from PIL import Image; Image.open('capture.png').convert('RGB').resize((720,1564), Image.LANCZOS).save('assets/img/screens/NAME.webp', quality=88, method=6)"
 ```
 
+## Search (SEO)
+
+Each page's `<head>` carries its title and description (written in plain words people search for, titles under 60
+characters, descriptions about 150), a canonical address without `.html`, `robots` allowing large previews, and Open
+Graph and X tags for link previews (`assets/og-image.jpg`, 1200 × 630). A `<script type="application/ld+json">`
+block tells Google what the page is: on the home page the site name (`WebSite`, also known as "CareCal"), the
+organisation and logo, the app (`MobileApplication`, free, iOS 17 or later), the film (`VideoObject`) and the FAQ;
+on Support its FAQ; on Support, Privacy and Terms a breadcrumb. The FAQ and film entries must match the text on the
+page, so when you change an FAQ answer, change it in the JSON-LD too. `sitemap.xml` lists the four pages: update
+`<lastmod>` when a page changes. `404.html` is `noindex`.
+
 ## Security headers
 
 Each page sets a Content-Security-Policy in a `<meta>` tag: only files from this site are allowed. The App Store
