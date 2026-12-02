@@ -1,6 +1,11 @@
 # carecal.org
 
-Website for [CareCalendar](https://apps.apple.com/us/app/carecal/id6751422803), the personal health planner for iPhone.
+Website for CareCalendar, the personal health planner for iPhone, listed on the App Store as
+[CareCalendar: Health Planner](https://apps.apple.com/us/app/carecalendar-health-planner/id6751422803) (app id 6751422803).
+
+Naming: the brand is "CareCalendar" (header, footer, page text). Where the site names the App Store listing (the app in
+the structured data, the FAQ answer about downloading, the home page title) it uses the full store name,
+"CareCalendar: Health Planner". "CareCal" is kept only as an alternate name so people who search for it still find the site.
 
 Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages at https://carecal.org (DNS through Cloudflare).
 To change the site, edit a file and commit to `main`; GitHub Pages republishes in a minute or two.
