@@ -106,6 +106,8 @@
         safePlay();
       };
       for (var c = 0; c < playButtons.length; c++) playButtons[c].addEventListener("click", playFull);
+      // A tap anywhere on the preview starts the film too (but not on the pause button).
+      video.addEventListener("click", function () { if (!started) playFull(); });
 
       // "Watch the film" in the hero: glide down to the film and start it.
       var watch = document.querySelectorAll("[data-watch]");
