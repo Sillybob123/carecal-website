@@ -25,12 +25,97 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Header hairline once the page scrolls.
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Header: frosted with a hairline once the page scrolls, and a simple menu on phones.
     var header = document.querySelector(".site-header");
     if (header) {
       var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
+
+      var menuBtn = header.querySelector(".menu-btn");
+      var setMenu = function (open) {
+        header.classList.toggle("open", open);
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      if (menuBtn) {
+        menuBtn.addEventListener("click", function () { setMenu(!header.classList.contains("open")); });
+        header.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".nav-links a")) setMenu(false); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && header.classList.contains("open")) { setMenu(false); menuBtn.focus(); }
+        });
+        window.addEventListener("resize", function () { if (window.innerWidth > 860) setMenu(false); });
+      }
+    }
+
+    // The film: a quiet muted preview while it's on screen; any play button starts the full film with sound.
+    var frame = document.querySelector("[data-film]");
+    if (frame) {
+      var video = frame.querySelector("video");
+      var fullSrc = video.getAttribute("src");
+      var previewSrc = video.getAttribute("data-preview");
+      var pauseBtn = frame.querySelector("[data-pause]");
+      var started = false;
+      var userPaused = false;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      var playButtons = document.querySelectorAll("[data-play]");
+
+      // Hand the controls to our buttons until the visitor starts the film.
+      video.removeAttribute("controls");
+      video.muted = true;
+      video.setAttribute("muted", "");
+      video.loop = true;
+      for (var b = 0; b < playButtons.length; b++) playButtons[b].hidden = false;
+
+      var safePlay = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
+      var canPreview = previewSrc && !reduceMotion && !saveData && "IntersectionObserver" in window;
+      if (canPreview) {
+        video.removeAttribute("src");
+        if (pauseBtn) pauseBtn.hidden = false;
+        var vio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (started) return;
+            if (e.isIntersecting && !userPaused) {
+              if (!video.getAttribute("src")) { video.preload = "auto"; video.src = previewSrc; }
+              safePlay();
+            } else if (!e.isIntersecting) {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.3 });
+        vio.observe(frame);
+        if (pauseBtn) pauseBtn.addEventListener("click", function () {
+          userPaused = !userPaused;
+          pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+          pauseBtn.querySelector(".visually-hidden").textContent = userPaused ? "Play the preview" : "Pause the preview";
+          if (userPaused) video.pause(); else { if (!video.getAttribute("src")) video.src = previewSrc; safePlay(); }
+        });
+      }
+
+      var playFull = function () {
+        if (!started) {
+          started = true;
+          frame.classList.add("playing");
+          video.loop = false;
+          video.muted = false;
+          video.removeAttribute("muted");
+          video.src = fullSrc;
+          video.setAttribute("controls", "");
+        }
+        safePlay();
+      };
+      for (var c = 0; c < playButtons.length; c++) playButtons[c].addEventListener("click", playFull);
+
+      // "Watch the film" in the hero: glide down to the film and start it.
+      var watch = document.querySelectorAll("[data-watch]");
+      for (var w = 0; w < watch.length; w++) {
+        watch[w].addEventListener("click", function (e) {
+          e.preventDefault();
+          frame.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          playFull();
+        });
+      }
     }
 
     // Gentle reveal as sections come into view.

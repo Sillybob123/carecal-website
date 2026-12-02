@@ -11,10 +11,10 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `support.html`, `privacy.html`, `terms.html` | Support and policy pages |
 | `404.html` | "Page not found" page |
 | `assets/site.css` | All styles. Colours and type mirror the app's design tokens (`CCTheme.swift`) |
-| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, fades sections in, pauses off-screen animation |
+| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film, fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
-| `assets/img/scenes/`, `assets/img/icons/`, `assets/img/brand/` | The app's own landscapes, illustrated icons, CareAI orb, sample bottle, App Store QR code |
-| `assets/video/` | The one-minute promo film and its poster (loads only when someone presses play) |
+| `assets/img/scenes/`, `assets/img/icons/`, `assets/img/brand/` | The app's own landscapes, illustrated icons, CareAI orb, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
+| `assets/video/` | The promo film (720 × 1280, with sound), a small muted preview that loops while the film is on screen, and the poster |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
@@ -31,6 +31,16 @@ python3 -c "from PIL import Image; Image.open('capture.png').convert('RGB').resi
 
 ## Security headers
 
-Each page sets a Content-Security-Policy in a `<meta>` tag: only files from this site, plus Apple's App Store badge
-from `tools.applemediaservices.com`. Inline `style="..."` attributes and inline scripts are blocked, so add styles to
+Each page sets a Content-Security-Policy in a `<meta>` tag: only files from this site are allowed. The App Store
+badge is stored here too, because Apple's hotlinked badge now redirects to another address. Inline `style="..."` attributes and inline scripts are blocked, so add styles to
 `assets/site.css` and code to `assets/site.js`.
+
+## Swapping the promo film
+
+```bash
+ffmpeg -i promo.mp4 -vf scale=720:1280:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k assets/video/carecalendar-film.mp4
+ffmpeg -i promo.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
+ffmpeg -ss 50.5 -i promo.mp4 -frames:v 1 -vf scale=720:1280:flags=lanczos -c:v libwebp -quality 80 assets/video/film-poster.webp
+```
+
+Update the length in `index.html` ("58 seconds") if it changes.

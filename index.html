@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CareCalendar · Your health, planned ahead</title>
   <meta name="description" content="CareCalendar turns a few calm questions into your personal health plan: the screenings you need and why, medicine reminders, label scanning, refill requests and every visit in one place. Free on iPhone.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tools.applemediaservices.com; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
@@ -48,14 +48,18 @@
 
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32">CareCalendar</a>
-      <ul class="nav-links">
+      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="28" height="28"><span>CareCalendar</span></a>
+      <ul class="nav-links" id="site-menu">
+        <li><a href="#film">Watch</a></li>
         <li><a href="#plan">Features</a></li>
         <li><a href="#careai">CareAI</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="/support.html">Support</a></li>
       </ul>
-      <a class="btn btn-small" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
+      <div class="nav-end">
+        <a class="btn btn-small" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
+        <button class="menu-btn" type="button" aria-controls="site-menu" aria-expanded="false"><span class="visually-hidden">Menu</span><i></i><i></i></button>
+      </div>
     </nav>
   </header>
 
@@ -68,12 +72,16 @@
         <p class="eyebrow">CareCalendar for iPhone</p>
         <h1 id="hero-title">Your health, <span class="soft">planned&nbsp;ahead.</span></h1>
         <p class="lede">Answer a few calm questions and CareCalendar builds your personal plan: the screenings you need and why, reminders for every medicine, and every visit in one place.</p>
-        <div class="store">
+        <div class="hero-cta">
           <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54">
+            <img src="/assets/img/brand/app-store-badge.svg" alt="Download on the App Store" width="156" height="52">
           </a>
-          <p class="store-note">Free for iPhone<br>Requires iOS 17 or later</p>
+          <a class="btn-watch" href="#film" data-watch>
+            <span class="play-dot" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg></span>
+            Watch the film
+          </a>
         </div>
+        <p class="store-note">Free for iPhone · Requires iOS 17 or later</p>
       </div>
 
       <div class="hero-visual">
@@ -102,8 +110,42 @@
       </div>
     </section>
 
-    <!-- How it works: a sheet over the landscape, like the app's Home -->
-    <section class="sheet" id="how" aria-labelledby="how-title">
+    <!-- The film: a sheet over the landscape, like the app's Home -->
+    <section class="sheet film" id="film" aria-labelledby="film-title">
+      <div class="wrap film-grid">
+        <div class="film-copy reveal">
+          <p class="eyebrow">The film</p>
+          <h2 id="film-title">See CareCalendar in one minute.</h2>
+          <p class="lede" id="film-desc">Follow Maya, a sample user, from a two-minute survey to her screening plan, a scanned prescription, dose reminders, a refill request and her calendar.</p>
+          <div class="film-actions">
+            <button class="btn btn-play" type="button" data-play hidden>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+              Play with sound
+            </button>
+            <p class="film-meta">58 seconds · Music, no narration</p>
+          </div>
+        </div>
+        <div class="film-visual reveal d1">
+          <div class="film-frame" data-film>
+            <video src="/assets/video/carecalendar-film.mp4" data-preview="/assets/video/carecalendar-film-preview.mp4" controls playsinline preload="none" poster="/assets/video/film-poster.webp" aria-describedby="film-desc" width="720" height="1280">
+              <a href="/assets/video/carecalendar-film.mp4">Download the CareCalendar film (MP4)</a>
+            </video>
+            <button class="film-play" type="button" data-play hidden>
+              <span class="visually-hidden">Play the film with sound</span>
+              <svg viewBox="0 0 16 16" width="26" height="26" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+            </button>
+            <button class="film-pause" type="button" data-pause hidden aria-pressed="false">
+              <span class="visually-hidden">Pause the preview</span>
+              <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>
+              <svg class="i-resume" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section how" id="how" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head center reveal">
           <p class="eyebrow">How it works</p>
@@ -342,29 +384,6 @@
       </div>
     </section>
 
-    <!-- Film -->
-    <section class="section film" aria-labelledby="film-title">
-      <div class="goo g-film" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob round b3"></i><i class="blob alt b4"></i><i class="blob b5"></i></div>
-      <div class="wrap film-grid">
-        <div class="reveal">
-          <p class="eyebrow">See it in a minute</p>
-          <h2 id="film-title">A calmer way to keep track of your health.</h2>
-          <p class="lede" id="film-desc">A one-minute walk through CareCalendar with a sample user: the survey, her screening plan, scanning a prescription label, dose reminders, a refill request and her calendar. It has music and no narration.</p>
-          <div class="store">
-            <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
-              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54" loading="lazy">
-            </a>
-          </div>
-        </div>
-        <div class="film-frame reveal d1">
-          <video controls playsinline preload="none" poster="/assets/video/film-poster.webp" aria-describedby="film-desc" width="720" height="1280">
-            <source src="/assets/video/carecalendar-film.mp4" type="video/mp4">
-            <a href="/assets/video/carecalendar-film.mp4">Download the CareCalendar film (MP4)</a>
-          </video>
-        </div>
-      </div>
-    </section>
-
     <!-- Privacy -->
     <section class="section night" id="privacy" aria-labelledby="privacy-title">
       <div class="wrap night-grid">
@@ -439,7 +458,7 @@
         <p class="lede">Download CareCalendar, answer a short survey, and see your plan today.</p>
         <div class="store">
           <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54" loading="lazy">
+            <img src="/assets/img/brand/app-store-badge.svg" alt="Download on the App Store" width="156" height="52" loading="lazy">
           </a>
           <div class="qr">
             <img src="/assets/img/brand/app-store-qr.svg" alt="" width="76" height="76" loading="lazy">
