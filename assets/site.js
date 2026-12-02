@@ -57,99 +57,192 @@
       }
     }
 
-    // The film: a quiet muted preview while it's on screen; any play button starts the full film with sound.
-    var frame = document.querySelector("[data-film]");
-    if (frame) {
+    // Films: a quiet muted preview while on screen; a play button starts the full film with sound.
+    // Computers: the film is the hero ([data-stage]) and plays with sound in a full-window player.
+    // Tablets and phones: the film section below the hero plays it in place (vertical cut on phones).
+    // Only the visible one ever loads.
+    var saveData = navigator.connection && navigator.connection.saveData;
+    var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+    var safePlay = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var films = [];
+
+    // The full-window player (a modal <dialog>: focus stays inside, Esc closes it).
+    var theater = document.querySelector("[data-theater-dialog]");
+    if (theater && typeof theater.showModal !== "function") theater = null;
+    var theaterVideo = theater && theater.querySelector("video");
+    var theaterFrom = null, theaterOpener = null;
+    var openTheater = function (f) {
+      for (var o = 0; o < films.length; o++) if (films[o].started) films[o].frame.querySelector("video").pause();
+      theaterFrom = f;
+      theaterOpener = document.activeElement;
+      f.frame.querySelector("video").pause();
+      if (!theaterVideo.getAttribute("src")) theaterVideo.src = theaterVideo.getAttribute("data-src");
+      if (theaterVideo.ended) theaterVideo.currentTime = 0;
+      root.classList.add("theater-open");
+      theater.showModal();
+      safePlay(theaterVideo);
+    };
+    if (theater) {
+      theater.addEventListener("close", function () {
+        theaterVideo.pause();
+        root.classList.remove("theater-open");
+        var f = theaterFrom;
+        if (f && f.onScreen && !f.userPaused && !f.started) safePlay(f.frame.querySelector("video"));
+        if (theaterOpener && theaterOpener.focus && document.contains(theaterOpener)) theaterOpener.focus({ preventScroll: true });
+      });
+      theater.querySelector(".theater-close").addEventListener("click", function () { theater.close(); });
+      // A click on the dimmed area around the film closes it.
+      theater.addEventListener("click", function (e) { if (e.target === theater || e.target.classList.contains("theater-box")) theater.close(); });
+      theaterVideo.addEventListener("ended", function () { theater.close(); });
+    }
+
+    var setupFilm = function (frame) {
       var video = frame.querySelector("video");
-      var fullSrc, previewSrc;
-      // Wide cut on computers and tablets, vertical cut on phones.
-      var phoneQuery = window.matchMedia ? window.matchMedia("(max-width: 700px)") : null;
+      var pauseBtn = frame.querySelector("[data-pause]");
+      var f = { frame: frame, started: false, userPaused: false, onScreen: false, fullSrc: "", previewSrc: "" };
       var chooseCut = function () {
         var cut = phoneQuery && phoneQuery.matches && video.getAttribute("data-tall") ? "tall" : "wide";
         frame.classList.toggle("tall", cut === "tall");
-        fullSrc = video.getAttribute("data-" + cut) || video.getAttribute("src");
-        previewSrc = video.getAttribute("data-" + cut + "-preview");
+        f.fullSrc = video.getAttribute("data-" + cut) || video.getAttribute("src");
+        f.previewSrc = video.getAttribute("data-" + cut + "-preview");
         var poster = video.getAttribute("data-" + cut + "-poster");
         if (poster) video.setAttribute("poster", poster);
       };
       chooseCut();
-      var pauseBtn = frame.querySelector("[data-pause]");
-      var started = false;
-      var userPaused = false;
-      var saveData = navigator.connection && navigator.connection.saveData;
-      var playButtons = document.querySelectorAll("[data-play]");
 
       // Hand the controls to our buttons until the visitor starts the film.
       video.removeAttribute("controls");
       video.muted = true;
       video.setAttribute("muted", "");
       video.loop = true;
-      for (var b = 0; b < playButtons.length; b++) playButtons[b].hidden = false;
+      var inner = frame.querySelectorAll("[data-play]");
+      for (var b = 0; b < inner.length; b++) inner[b].hidden = false;
 
-      var safePlay = function () { var p = video.play(); if (p && p.catch) p.catch(function () {}); };
-      var canPreview = previewSrc && !reduceMotion && !saveData && "IntersectionObserver" in window;
-      if (!canPreview) video.setAttribute("src", fullSrc);
-      var onScreen = false;
+      var canPreview = f.previewSrc && !reduceMotion && !saveData && "IntersectionObserver" in window;
+      // With no moving preview, show a still from the film instead of the loop's first frame.
+      if (!canPreview && video.getAttribute("data-still")) video.setAttribute("poster", video.getAttribute("data-still"));
+      if (!canPreview) video.setAttribute("src", f.fullSrc);
       var cutChanged = function () {
-        if (started) return;
+        if (f.started) return;
         var hadSrc = !!video.getAttribute("src");
         chooseCut();
-        if (!canPreview) { video.setAttribute("src", fullSrc); return; }
-        if (hadSrc) { video.src = previewSrc; if (onScreen && !userPaused) safePlay(); }
+        if (!canPreview) { video.setAttribute("src", f.fullSrc); return; }
+        if (hadSrc) { video.src = f.previewSrc; if (f.onScreen && !f.userPaused) safePlay(video); }
       };
-      if (phoneQuery) {
+      if (phoneQuery && video.getAttribute("data-tall")) {
         if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", cutChanged);
         else if (phoneQuery.addListener) phoneQuery.addListener(cutChanged);
       }
       if (canPreview) {
         video.removeAttribute("src");
         if (pauseBtn) pauseBtn.hidden = false;
-        var vio = new IntersectionObserver(function (entries) {
+        new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
-            onScreen = e.isIntersecting;
-            if (started) return;
-            if (e.isIntersecting && !userPaused) {
-              if (!video.getAttribute("src")) { video.preload = "auto"; video.src = previewSrc; }
-              safePlay();
+            f.onScreen = e.isIntersecting;
+            if (f.started) return;
+            if (e.isIntersecting && !f.userPaused && !(theater && theater.open)) {
+              if (!video.getAttribute("src")) { video.preload = "auto"; video.src = f.previewSrc; }
+              safePlay(video);
             } else if (!e.isIntersecting) {
               video.pause();
             }
           });
-        }, { threshold: 0.3 });
-        vio.observe(frame);
-        if (pauseBtn) pauseBtn.addEventListener("click", function () {
-          userPaused = !userPaused;
-          pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
-          pauseBtn.querySelector(".visually-hidden").textContent = userPaused ? "Play the preview" : "Pause the preview";
-          if (userPaused) video.pause(); else { if (!video.getAttribute("src")) video.src = previewSrc; safePlay(); }
+        }, { threshold: 0.2 }).observe(frame);
+        if (pauseBtn) pauseBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          f.userPaused = !f.userPaused;
+          pauseBtn.setAttribute("aria-pressed", f.userPaused ? "true" : "false");
+          pauseBtn.querySelector(".visually-hidden").textContent = f.userPaused ? "Play the preview" : "Pause the preview";
+          if (f.userPaused) video.pause(); else { if (!video.getAttribute("src")) video.src = f.previewSrc; safePlay(video); }
         });
       }
 
-      var playFull = function () {
-        if (!started) {
-          started = true;
+      f.playFull = function () {
+        if (theater && frame.hasAttribute("data-theater")) { openTheater(f); return; }
+        for (var o = 0; o < films.length; o++) if (films[o] !== f && films[o].started) films[o].frame.querySelector("video").pause();
+        if (!f.started) {
+          f.started = true;
           frame.classList.add("playing");
           video.loop = false;
           video.muted = false;
           video.removeAttribute("muted");
-          video.src = fullSrc;
+          video.src = f.fullSrc;
           video.setAttribute("controls", "");
         }
-        safePlay();
+        safePlay(video);
       };
-      for (var c = 0; c < playButtons.length; c++) playButtons[c].addEventListener("click", playFull);
-      // A tap anywhere on the preview starts the film too (but not on the pause button).
-      video.addEventListener("click", function () { if (!started) playFull(); });
+      for (var c = 0; c < inner.length; c++) inner[c].addEventListener("click", function (e) { e.stopPropagation(); f.playFull(); });
+      // A click anywhere on the preview starts the film too.
+      frame.addEventListener("click", function () { if (!f.started) f.playFull(); });
+      films.push(f);
+    };
+    var frames = document.querySelectorAll("[data-film]");
+    for (var fi = 0; fi < frames.length; fi++) setupFilm(frames[fi]);
 
-      // "Watch the film" in the hero: glide down to the film and start it.
-      var watch = document.querySelectorAll("[data-watch]");
+    // The film someone can see at this screen size (the hero one on computers).
+    var visibleFilm = function () {
+      for (var v = 0; v < films.length; v++) if (films[v].frame.offsetParent !== null) return films[v];
+      return films[0];
+    };
+    if (films.length) {
+      // Play buttons outside a frame ("Play with sound" beside the film).
+      var outer = document.querySelectorAll("[data-play]");
+      for (var q = 0; q < outer.length; q++) {
+        if (outer[q].closest("[data-film]")) continue;
+        outer[q].hidden = false;
+        outer[q].addEventListener("click", function () { visibleFilm().playFull(); });
+      }
+      // "Watch the film" in the hero and "Watch" in the menu: open the player on computers;
+      // elsewhere bring the film into view and start it in place.
+      var watch = document.querySelectorAll('[data-watch], .nav-links a[href="#film"]');
       for (var w = 0; w < watch.length; w++) {
         watch[w].addEventListener("click", function (e) {
           e.preventDefault();
-          frame.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-          playFull();
+          var f = visibleFilm();
+          if (!(theater && f.frame.hasAttribute("data-theater"))) {
+            f.frame.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          }
+          f.playFull();
         });
       }
+    }
+
+    // Computers: the hero film starts as a rounded panel and opens to the full width of the window
+    // as it rises to the top of the screen.
+    var stage = document.querySelector("[data-stage]");
+    if (stage && !reduceMotion && window.requestAnimationFrame) {
+      var stageFrame = stage.querySelector(".stage-frame");
+      var stageTop = 0, ticking = false;
+      // Opened, the film fills the window under the header: 16:9 at most, and no wider than 2:1
+      // (on very short windows it runs a little past the bottom instead of being cropped further).
+      var measure = function () {
+        var vw = stage.clientWidth, headerH = header ? header.offsetHeight : 0;
+        var h = Math.min(vw * 9 / 16, Math.max(vw / 2, window.innerHeight - headerH));
+        stageFrame.style.setProperty("--h", Math.round(h) + "px");
+        stageTop = stage.getBoundingClientRect().top + window.scrollY;
+      };
+      var paint = function () {
+        ticking = false;
+        if (stage.offsetParent === null) return;
+        var vw = stage.clientWidth;
+        var gutter = Math.min(40, Math.max(16, vw * 0.045));
+        var s0 = Math.min(1120, vw - 2 * gutter) / vw;
+        var headerH = header ? header.offsetHeight : 0;
+        var range = Math.max(1, stageTop - headerH);
+        var p = Math.min(1, Math.max(0, window.scrollY / range));
+        p = p * p * (3 - 2 * p); // ease in and out
+        var s = s0 + (1 - s0) * p;
+        stageFrame.style.setProperty("--s", s.toFixed(4));
+        stageFrame.style.setProperty("--r", (28 * (1 - p) / s).toFixed(2) + "px");
+        stage.style.setProperty("--p", p.toFixed(3));
+        stage.classList.toggle("open", p > 0.98);
+      };
+      var request = function () { if (!ticking) { ticking = true; window.requestAnimationFrame(paint); } };
+      root.classList.add("stage-zoom");
+      measure(); paint();
+      window.addEventListener("scroll", request, { passive: true });
+      window.addEventListener("resize", function () { measure(); request(); });
+      window.addEventListener("load", function () { measure(); request(); });
     }
 
     // Gentle reveal as sections come into view.

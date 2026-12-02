@@ -14,9 +14,10 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="/assets/site.css?v=20261202h">
-  <script src="/assets/site.js?v=20261202h"></script>
+  <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp" media="(max-width: 900px)">
+  <link rel="preload" href="/assets/video/film-poster-hero.webp" as="image" type="image/webp" media="(min-width: 901px)">
+  <link rel="stylesheet" href="/assets/site.css?v=20261202i">
+  <script src="/assets/site.js?v=20261202i"></script>
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CareCalendar">
@@ -105,11 +106,11 @@
 
       <div class="hero-visual">
         <figure class="phone side left">
-          <img src="/assets/img/screens/screenings.webp" width="720" height="1564"
+          <img src="/assets/img/screens/screenings.webp" width="720" height="1564" loading="lazy"
                alt="The Screenings tab: 15 of 21 screenings handled and the ones due in the next month.">
         </figure>
         <figure class="phone side right">
-          <img src="/assets/img/screens/medications.webp" width="720" height="1564"
+          <img src="/assets/img/screens/medications.webp" width="720" height="1564" loading="lazy"
                alt="The Medications tab: 2 of 3 doses taken today, with the next one at 9:00 PM.">
         </figure>
         <figure class="phone main">
@@ -125,6 +126,29 @@
         <div class="glass chip-card hero-chip floaty later" aria-hidden="true">
           <span class="date-tile"><small>DEC</small><b>10</b></span>
           <span><span class="k">Next up · in 9 days</span><strong>Mammogram</strong>10:30 AM · Screening</span>
+        </div>
+      </div>
+
+      <!-- Computers: the film is the hero. A silent loop that opens to the full width of the window
+           as you scroll; "Watch the film" plays it with sound in a full-window player (site.js). -->
+      <div class="hero-stage" data-stage>
+        <div class="film-frame stage-frame" data-film data-theater>
+          <video src="/assets/video/carecalendar-film-wide.mp4?v=15" controls playsinline preload="none" width="1920" height="1080"
+                 poster="/assets/video/film-poster-hero.webp?v=15" aria-label="The CareCalendar film"
+                 data-still="/assets/video/film-poster-wide.webp?v=15"
+                 data-wide="/assets/video/carecalendar-film-wide.mp4?v=15"
+                 data-wide-preview="/assets/video/carecalendar-film-hero.mp4?v=15">
+            <a href="/assets/video/carecalendar-film-wide.mp4">Download the CareCalendar film (MP4)</a>
+          </video>
+          <button class="film-play" type="button" data-play hidden>
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+            Watch the film <span class="film-time">0:58</span>
+          </button>
+          <button class="film-pause" type="button" data-pause hidden aria-pressed="false">
+            <span class="visually-hidden">Pause the preview</span>
+            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>
+            <svg class="i-resume" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5Z" fill="currentColor"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -495,6 +519,19 @@
       </div>
     </section>
   </main>
+
+  <!-- Full-window player for the film (computers). Opened by "Watch the film"; Esc or the close button ends it. -->
+  <dialog class="theater" aria-label="The CareCalendar film" data-theater-dialog>
+    <div class="theater-box">
+      <video class="theater-video" controls playsinline preload="none" width="1920" height="1080"
+             poster="/assets/video/film-poster-wide.webp?v=15" aria-describedby="film-desc"
+             data-src="/assets/video/carecalendar-film-wide.mp4?v=15"></video>
+    </div>
+    <button class="theater-close" type="button" autofocus>
+      <span class="visually-hidden">Close the film</span>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </dialog>
 
   <footer class="site-footer">
     <div class="wrap">

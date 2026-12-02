@@ -724,6 +724,70 @@ h2 + .lede { margin-top: 18px; }
   .film-actions { flex-direction: column; gap: 12px; }
 }
 
+/* Computers: the film is the hero. It sits under the headline as a rounded panel and, with
+   site.js, opens to the full width of the window as it rises (scale and corner radius come in
+   as --s and --r). Tablets and phones keep the phone screens and the film section instead. */
+.hero-stage { display: none; }
+.film-time { color: #5b6461; font-weight: 550; font-variant-numeric: tabular-nums; margin-left: 2px; }
+@media (min-width: 901px) {
+  .hero {
+    padding-top: calc(var(--header-h) + clamp(32px, 4.5vw, 72px)); padding-bottom: 0;
+    background: linear-gradient(180deg, var(--wash) 0%, var(--sky) 52%, var(--canvas) 100%);
+  }
+  .hero-land, .hero-visual, .film { display: none; }
+  .hero-stage { display: block; position: relative; margin-top: clamp(40px, 4vw, 60px); }
+  .hero-stage::before {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: -10%; translate: -50% 0;
+    width: min(1500px, 115%); aspect-ratio: 2 / 1; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--goo-mint) 80%, transparent), transparent);
+    opacity: calc(1 - var(--p, 0));
+  }
+  .stage-frame { width: min(1120px, 100% - 2 * var(--gutter)); margin-inline: auto; border-radius: 28px; }
+  /* Opened, the film fills the window under the header (--h), so the loop may lose a sliver top and bottom. */
+  .stage-zoom .stage-frame {
+    width: 100%; height: var(--h, auto); aspect-ratio: auto; margin: 0; transform-origin: 50% 0;
+    transform: scale(var(--s, .78)); border-radius: var(--r, 28px); will-change: transform;
+  }
+  .stage-frame video { object-position: 50% 30%; } /* any trim comes mostly off the bottom */
+  .hero-stage.open .stage-frame { box-shadow: none; }
+  .stage-frame .film-play { height: 50px; padding: 0 22px 0 18px; font-size: 1rem; left: 28px; bottom: 28px; }
+  .stage-frame .film-pause { width: 50px; height: 50px; right: 28px; bottom: 28px; }
+  .how { padding-top: clamp(72px, 8vw, 120px); }
+}
+
+/* Full-window player for the film (a modal dialog) */
+html { scrollbar-gutter: stable; }
+.theater-open, .theater-open body { overflow: hidden; }
+.theater {
+  --pad-y: clamp(64px, 8vh, 96px);
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%;
+  margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden;
+}
+.theater[open] { display: block; }
+.theater::backdrop { background: rgba(4, 8, 8, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.theater-box { width: 100%; height: 100%; display: grid; place-items: center; padding: var(--pad-y) clamp(16px, 4vw, 64px); }
+.theater-video {
+  display: block; height: auto; aspect-ratio: 16 / 9; background: #000;
+  width: min(100%, calc((100vh - 2 * var(--pad-y)) * 16 / 9));
+  border-radius: clamp(12px, 1.4vw, 20px);
+  box-shadow: 0 50px 140px -40px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .06);
+}
+@supports (height: 100dvh) { .theater-video { width: min(100%, calc((100dvh - 2 * var(--pad-y)) * 16 / 9)); } }
+.theater-close {
+  position: absolute; top: clamp(14px, 2.4vh, 24px); right: clamp(14px, 2vw, 28px);
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .12); color: #fff;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.theater-close:hover { background: rgba(255, 255, 255, .24); transform: scale(1.04); }
+.theater-close:focus-visible { outline: 2px solid #9adbd1; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .theater[open], .theater[open]::backdrop { animation: theater-fade .35s ease both; }
+  .theater[open] .theater-video { animation: theater-rise .6s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes theater-fade { from { opacity: 0; } }
+@keyframes theater-rise { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+
 /* Privacy (night scene) */
 .night {
   position: relative; isolation: isolate; overflow: clip; color-scheme: dark;
@@ -983,6 +1047,6 @@ h2 + .lede { margin-top: 18px; }
 }
 
 @media print {
-  .site-header, .goo, .hero-land, .film, .finale::after, .night::after, .toc, .toc-mobile, .legal-switch { display: none !important; }
+  .site-header, .goo, .hero-land, .hero-stage, .theater, .film, .finale::after, .night::after, .toc, .toc-mobile, .legal-switch { display: none !important; }
   body { background: #fff; color: #000; }
 }

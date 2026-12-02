@@ -11,10 +11,10 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `support.html`, `privacy.html`, `terms.html` | Support and policy pages |
 | `404.html` | "Page not found" page |
 | `assets/site.css` | All styles. Colours and type mirror the app's design tokens (`CCTheme.swift`) |
-| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film, fades sections in, pauses off-screen animation |
+| `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, plays the film (on computers: the hero film that opens to full width as you scroll, and the full-window player), fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
 | `assets/img/scenes/`, `assets/img/brand/` | The app's own landscapes, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
-| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, and posters |
+| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, a full-HD muted loop for the desktop hero (`carecalendar-film-hero.mp4`, with `film-poster-hero.webp` as its first frame), and posters |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
@@ -62,6 +62,8 @@ full-quality masters in `App Store Mockups/Videos`:
 ffmpeg -i wide.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 21 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film-wide.mp4
 ffmpeg -i wide.mp4 -an -vf scale=1280:720:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-wide-preview.mp4
 ffmpeg -ss 49.5 -i wide.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-wide.webp
+ffmpeg -i wide.mp4 -an -vf scale=1920:1080:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-hero.mp4
+ffmpeg -i assets/video/carecalendar-film-hero.mp4 -frames:v 1 -c:v libwebp -quality 82 assets/video/film-poster-hero.webp
 # vertical: "Promo video 4K (2160x3840).mp4"
 ffmpeg -i tall.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 160k assets/video/carecalendar-film.mp4
 ffmpeg -i tall.mp4 -an -vf scale=540:960:flags=lanczos -c:v libx264 -profile:v high -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart assets/video/carecalendar-film-preview.mp4
