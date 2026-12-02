@@ -267,6 +267,56 @@
       heroSync();
     }
 
+    // The finale's app icon: the logo forms out of liquid inside the tile, once, when it comes into view.
+    // Not with Reduce Motion or Data Saver on; if the clip can't play, the still icon fades back in.
+    var forms = document.querySelector("[data-logo-forms]");
+    if (forms && !reduceMotion && !saveData && "IntersectionObserver" in window) {
+      var fv = document.createElement("video");
+      fv.muted = true; fv.playsInline = true; fv.preload = "none";
+      fv.setAttribute("muted", ""); fv.setAttribute("playsinline", ""); fv.setAttribute("aria-hidden", "true");
+      fv.width = 128; fv.height = 128;
+      forms.appendChild(fv);
+      forms.classList.add("armed");
+      var formsStarted = false, formsTimer = 0, formsOff = false;
+      var formsStill = function () {
+        formsOff = true; clearTimeout(formsTimer);
+        forms.classList.remove("armed", "playing");
+        fv.pause();
+      };
+      fv.addEventListener("playing", function () {
+        if (formsOff) { fv.pause(); return; }
+        clearTimeout(formsTimer); forms.classList.add("playing");
+      });
+      fv.addEventListener("error", formsStill);
+      var formsLoad = function () {
+        if (fv.getAttribute("src")) return;
+        var dark = darkQuery && darkQuery.matches;
+        fv.preload = "auto";
+        fv.src = forms.getAttribute(dark ? "data-src-dark" : "data-src");
+      };
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[entries.length - 1].isIntersecting) { formsLoad(); obs.disconnect(); }
+      }, { rootMargin: "500px 0px" }).observe(forms);
+      new IntersectionObserver(function (entries, obs) {
+        if (!entries[entries.length - 1].isIntersecting || formsStarted) return;
+        formsStarted = true; obs.disconnect(); formsLoad();
+        // Let the section's reveal settle, then play; give up on a slow or blocked clip after a few seconds.
+        setTimeout(function () {
+          var p = fv.play();
+          if (p && p.catch) p.catch(formsStill);
+        }, 350);
+        formsTimer = setTimeout(formsStill, 3500);
+      }, { threshold: 0.6 }).observe(forms);
+      if (darkQuery) {
+        var formsTheme = function () {
+          if (formsStarted) { formsStill(); return; }
+          if (fv.getAttribute("src")) { fv.removeAttribute("src"); fv.load(); formsLoad(); }
+        };
+        if (darkQuery.addEventListener) darkQuery.addEventListener("change", formsTheme);
+        else if (darkQuery.addListener) darkQuery.addListener(formsTheme);
+      }
+    }
+
     // Header: highlight the section you're reading.
     var spy = document.querySelectorAll('.nav-links a[href^="#"]');
     if (spy.length && "IntersectionObserver" in window) {

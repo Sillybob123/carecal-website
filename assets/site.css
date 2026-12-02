@@ -257,7 +257,7 @@ h2 + .lede { margin-top: 18px; }
   font: 750 1.06rem/1 var(--font-brand); letter-spacing: -.01em; color: var(--ink); text-decoration: none;
 }
 .brand:hover { color: var(--ink); }
-.brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 1px 2px rgba(0, 0, 0, .16), 0 0 0 .5px rgba(0, 0, 0, .08); }
+.brand img { width: 30px; height: 30px; }
 .nav-links { list-style: none; display: flex; gap: 2px; }
 .nav-links a {
   display: block; padding: 9px 14px; border-radius: 12px;
@@ -312,7 +312,7 @@ h2 + .lede { margin-top: 18px; }
 }
 @media (max-width: 360px) {
   .brand { font-size: .96rem; }
-  .brand img { width: 26px; height: 26px; border-radius: 7px; }
+  .brand img { width: 26px; height: 26px; }
   .btn-nav { padding: 0 12px; font-size: .82rem; }
 }
 
@@ -929,7 +929,18 @@ html { scrollbar-gutter: stable; }
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 38%);
   mask-image: linear-gradient(180deg, transparent, #000 38%);
 }
-.finale .app-icon { width: 104px; height: 104px; border-radius: 24px; margin: 0 auto 26px; box-shadow: 0 18px 40px -16px rgba(12, 40, 36, .55); }
+/* The app icon. site.js empties the tile ("armed", the first frame of the animation) and plays the logo forming
+   in it once it's in view; if the film can't play, the still icon fades back in. */
+.finale .logo-forms {
+  position: relative; width: 128px; height: 128px; border-radius: 29px; overflow: hidden; margin: 0 auto 28px;
+  background: linear-gradient(180deg, #fcfcfc, #eff0f3); box-shadow: 0 18px 40px -16px rgba(12, 40, 36, .55);
+}
+.logo-forms img, .logo-forms video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: inherit; }
+.logo-forms img { transition: opacity .5s ease; }
+.logo-forms video { opacity: 0; }
+.logo-forms.armed img { opacity: 0; }
+.logo-forms.playing video { opacity: 1; }
+@media (max-width: 700px) { .finale .logo-forms { width: 112px; height: 112px; border-radius: 25px; } }
 .finale h2 { max-width: 18ch; margin-inline: auto; color: #1a1c1b; }
 .finale .lede { margin: 18px auto 0; max-width: 36em; color: #545a57; }
 .finale .store { justify-content: center; margin-top: 34px; }
@@ -941,6 +952,7 @@ html { scrollbar-gutter: stable; }
 @media (prefers-color-scheme: dark) {
   .finale { background: linear-gradient(180deg, var(--canvas) 0%, #16203a 40%, #0b1730 75%); }
   .finale::after { filter: brightness(.55) saturate(.9); }
+  .finale .logo-forms { background: linear-gradient(180deg, #022227, #001316); box-shadow: 0 18px 44px -14px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
   .finale h2 { color: #f6f5f1; }
   .finale .lede, .finale .store-note { color: #d5dae3; }
   .qr { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .12); color: #d5dae3; }

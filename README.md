@@ -30,6 +30,26 @@ inside soft tinted tiles: `<span class="tile lg coral"><svg class="ic"><use href
 Each page carries a hidden `<svg class="sprite">` near the top of `<body>` with a `<symbol id="i-NAME">` for every icon
 it uses. To add one, copy the inner shapes of `icons/NAME.svg` from the `lucide-static` package into a new symbol there.
 
+## Logo and app icon
+
+The logo is the heart clock: a teal heart of three paper layers with clock hands at 10:10. The masters (logo, app
+icon in light, dark and tinted, the liquid animation and the code that renders it) live with the app, in its
+`Design/AppIcon/` folder, not here; this repo holds only the finished web files:
+
+| File | Where it shows |
+| --- | --- |
+| `assets/logo.svg` | The heart on its own: header and footer, and the browser tab icon |
+| `assets/favicon-32.png`, `assets/favicon-96.png`, `favicon.ico` | Tab and search-result icons for browsers that don't take SVG |
+| `assets/apple-touch-icon.png` | 180 × 180 app icon for "Add to Home Screen" on iPhone and iPad |
+| `assets/app-icon-96.png` | The app icon in the notification mock-ups |
+| `assets/app-icon-384.webp`, `assets/app-icon-dark-384.webp` | The app icon in the last section and on the 404 page (light and dark mode) |
+| `assets/app-icon-512.png` | The logo Google shows for the site and the app (structured data) |
+| `assets/video/logo-forms-light.mp4`, `-dark.mp4` | The liquid animation cropped to the app icon tile, 384 × 384, played once in the last section |
+| `assets/link-preview.jpg` | The picture shown when someone shares a link to the site |
+
+When the logo changes, replace these files and bump the `?v=` tag on the icon links in every page's `<head>` and on
+`logo.svg` in the header and footer.
+
 ## Rules for images
 
 Every screen, photo and video on the site shows the made-up sample user "Maya Chen" from the app's screenshot mode
@@ -45,7 +65,7 @@ python3 -c "from PIL import Image; Image.open('capture.png').convert('RGB').resi
 
 Each page's `<head>` carries its title and description (written in plain words people search for, titles under 60
 characters, descriptions about 150), a canonical address without `.html`, `robots` allowing large previews, and Open
-Graph and X tags for link previews (`assets/og-image.jpg`, 1200 × 630). A `<script type="application/ld+json">`
+Graph and X tags for link previews (`assets/link-preview.jpg`, 1200 × 630). A `<script type="application/ld+json">`
 block tells Google what the page is: on the home page the site name (`WebSite`, also known as "CareCal"), the
 organisation and logo, the app (`MobileApplication`, free, iOS 17 or later), the film (`VideoObject`) and the FAQ;
 on Support its FAQ; on Support, Privacy and Terms a breadcrumb. The FAQ and film entries must match the text on the
