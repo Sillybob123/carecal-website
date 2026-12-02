@@ -221,17 +221,34 @@
       var desktopQuery = window.matchMedia ? window.matchMedia("(min-width: 901px)") : null;
       var heroCan = !reduceMotion && !saveData && !!desktopQuery;
       var heroSeen = true, heroUserPaused = false;
+      // Sharp on Retina and large screens: when the film covers more than ~2100 device pixels across (it fills
+      // the hero, so it is as wide as the window or 16:9 of its height), 4K in HEVC where the browser plays it
+      // (Safari, and Chrome or Edge on a Mac), else 1440p; full HD on other screens.
+      var heroSource = function () {
+        var across = Math.max(window.innerWidth, window.innerHeight * 16 / 9) * (window.devicePixelRatio || 1);
+        if (across > 2100) {
+          var uhd = heroVideo.getAttribute("data-src-uhd");
+          if (uhd && heroVideo.canPlayType && heroVideo.canPlayType('video/mp4; codecs="hvc1.1.6.L150.90"')) return uhd;
+          return heroVideo.getAttribute("data-src-hd") || heroVideo.getAttribute("data-src");
+        }
+        return heroVideo.getAttribute("data-src");
+      };
       heroSync = function () {
         var shown = heroCan && desktopQuery.matches;
         if (heroPause) heroPause.hidden = !shown;
         if (shown && heroSeen && !heroUserPaused && !(theater && theater.open)) {
-          if (!heroVideo.getAttribute("src")) { heroVideo.preload = "auto"; heroVideo.src = heroVideo.getAttribute("data-src"); }
+          if (!heroVideo.getAttribute("src")) { heroVideo.preload = "auto"; heroVideo.src = heroSource(); }
           safePlay(heroVideo);
         } else if (!heroVideo.paused) {
           heroVideo.pause();
         }
       };
       heroVideo.addEventListener("playing", function () { heroVideo.classList.add("ready"); });
+      heroVideo.addEventListener("error", function () {
+        // If the 4K HEVC file won't decode after all, fall back to 1440p.
+        var hd = heroVideo.getAttribute("data-src-hd");
+        if (hd && heroVideo.getAttribute("src") === heroVideo.getAttribute("data-src-uhd")) { heroVideo.src = hd; heroSync(); }
+      });
       if (heroPause) heroPause.addEventListener("click", function () {
         heroUserPaused = !heroUserPaused;
         heroPause.setAttribute("aria-pressed", heroUserPaused ? "true" : "false");

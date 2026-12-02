@@ -796,7 +796,7 @@ h2 + .lede { margin-top: 18px; }
   .hero-land, .hero-visual, .film { display: none; }
   .hero-media {
     display: block; position: absolute; inset: 0; z-index: -1; overflow: hidden;
-    background: #f3eee6 url("/assets/video/hero-loop-poster.webp?v=1") 74% 50% / cover no-repeat;
+    background: #f3eee6 url("/assets/video/hero-loop-poster.webp?v=2") 74% 50% / cover no-repeat;
   }
   .hero-video {
     width: 100%; height: 100%; object-fit: cover; object-position: 74% 50%;

@@ -14,9 +14,8 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 | `assets/site.js` | Picks the dawn, day, dusk or night landscape like the app does, opens the phone menu, highlights the header link for the section on screen, plays the film (on computers: the silent background loop behind the hero, and the full-window player), fades sections in, pauses off-screen animation |
 | `assets/img/screens/` | App screens (720 × 1564 WebP) |
 | `assets/img/scenes/`, `assets/img/brand/` | The app's own landscapes, sample bottle, App Store QR code, Apple's official App Store badge (from developer.apple.com) |
-| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, the silent background loop behind the desktop hero (`carecalendar-hero-loop.mp4`, with `hero-loop-poster.webp` as its first frame), and posters |
+| `assets/video/` | The promo film in a wide cut (1920 × 1080) and a vertical cut (1080 × 1920), each with a small muted preview that loops while it's on screen, the silent background loop behind the desktop hero (`carecalendar-hero-loop-2160-hevc.mp4` in 4K, `-1440.mp4` and `-1080.mp4`, with `hero-loop-poster.webp` as its first frame), and posters |
 | `assets/fonts/nunito-latin.woff2` | Rounded fallback font for browsers without SF Pro Rounded (Chrome, Windows, Android) |
-| `tools/hero-loop/` | How the hero background loop is made (see below) |
 | `CNAME` | Tells GitHub Pages to serve this repo at carecal.org. Don't delete it. |
 
 ## Page addresses
@@ -74,27 +73,15 @@ Update the length in `index.html` ("58 seconds") if it changes.
 
 ## Hero background loop
 
-On computers (901 px and wider) the hero plays `assets/video/carecalendar-hero-loop.mp4` silently behind the headline,
-like apple.com. It is the promo film without its titles, with the phone a little smaller and lower so it clears the
-header, cut into a 45-second loop that runs from the survey to the fanned phones and fades back to the start.
-`site.js` only loads it on a computer, when the hero is on screen, and not when the visitor asks for reduced motion or
-data saving; it pauses when the hero scrolls away or the full-window player opens, and a pause button sits bottom right.
-Phones and tablets keep the still phones and never download it.
+On computers (901 px and wider) the hero plays a silent film behind the headline, like apple.com: a calm, title-free
+52-second loop of the app that never jumps. `site.js` picks one of three files: on Retina and large screens, 4K in
+HEVC (`carecalendar-hero-loop-2160-hevc.mp4`, Safari and Chrome/Edge on a Mac) or 1440p H.264 (`-1440.mp4`, other
+browsers); full-HD H.264 (`-1080.mp4`) on other screens. `hero-loop-poster.webp` is its first frame. It only loads on
+a computer, when the hero is on screen, and not when the visitor asks for reduced motion or data saving; it pauses
+when the hero scrolls away or the full-window player opens, and a pause button sits bottom right. Phones and tablets
+never download it.
 
-To re-render it, apply `tools/hero-loop/make_promo-hero.patch` to a copy of `Design/AppStore/make_promo.py` from the
-app repo (it adds `NO_CAPTIONS`, `HERO_SCREEN`, `HERO_DY`, `T_RANGE` and `MASTER_1080`; it also swaps SF Pro for Inter
-so it runs off the Mac, which you can drop on a Mac), render the four chunks in parallel, then build the loop:
-
-```bash
-for r in 6.0,17.5 17.5,29.0 29.0,40.5 40.5,52.0; do i=$((i+1))
-  NO_CAPTIONS=1 MASTER_1080=1 HERO_SCREEN=340 HERO_DY=28 T_RANGE=$r \
-    python3 make_promo.py landscape x sessionB.mp4 x assets/levothyroxine-bottle.jpg silence.mp3 work out/h$i.mp4 &
-done; wait
-bash tools/hero-loop/build_loop.sh out
-cp out/loop.mp4 assets/video/carecalendar-hero-loop.mp4
-ffmpeg -i assets/video/carecalendar-hero-loop.mp4 -frames:v 1 -c:v libwebp -quality 80 assets/video/hero-loop-poster.webp
-```
-
-Then bump the `?v=` tag on the loop and its poster in `index.html` (the `<video data-src>`, the preload link, and the
-poster path in `site.css`).
-
+The code that makes it, and the steps to re-render it, are in the private app repo (`Design/AppStore/make_hero_loop.py`
+and the "Website hero loop" section of `Design/AppStore/README.md`), not here. After a new render, copy the four
+files into `assets/video/` and bump their `?v=` tags in `index.html` (the `<video>` and the poster preload) and
+`assets/site.css` (the poster).
