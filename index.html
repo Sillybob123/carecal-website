@@ -1,208 +1,468 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tod="dawn">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CareCal – Personal Health Manager for iPhone</title>
-  <meta name="description" content="CareCal turns your health profile into a personal plan of evidence-based screenings, medication schedules, and reminders. Free on the App Store.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tools.applemediaservices.com; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CareCalendar · Your health, planned ahead</title>
+  <meta name="description" content="CareCalendar turns a few calm questions into your personal health plan: the screenings you need and why, medicine reminders, label scanning, refill requests and every visit in one place. Free on iPhone.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://tools.applemediaservices.com; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#0ea5e9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://carecal.org/">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="preload" href="/assets/img/screens/home.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js"></script>
   <meta name="apple-itunes-app" content="app-id=6751422803">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CareCalendar">
   <meta property="og:url" content="https://carecal.org/">
-  <meta property="og:title" content="CareCal – Personal Health Manager">
-  <meta property="og:description" content="Your screenings, medications, and appointments, planned for you. Free on iPhone.">
-  <meta property="og:image" content="https://carecal.org/assets/og-image.png">
+  <meta property="og:title" content="CareCalendar · Your health, planned ahead">
+  <meta property="og:description" content="Screenings, medicines and visits, in one calm place. Free on iPhone.">
+  <meta property="og:image" content="https://carecal.org/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The CareCalendar app on an iPhone in front of a soft landscape, with the words Your health, planned ahead.">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "CareCalendar",
+    "operatingSystem": "iOS 17 or later",
+    "applicationCategory": "HealthApplication",
+    "description": "A personal preventive care plan, medicine reminders, prescription label scanning, refill requests and a health calendar for iPhone.",
+    "url": "https://carecal.org/",
+    "downloadUrl": "https://apps.apple.com/us/app/carecal/id6751422803",
+    "image": "https://carecal.org/assets/icon-512.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="wrap nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="34" height="34">CareCal</a>
+      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32">CareCalendar</a>
       <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#how">How it works</a></li>
+        <li><a href="#plan">Features</a></li>
+        <li><a href="#careai">CareAI</a></li>
         <li><a href="#privacy">Privacy</a></li>
         <li><a href="/support.html">Support</a></li>
       </ul>
-      <a class="btn" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
+      <a class="btn btn-small" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="eyebrow">Personal Health Manager</span>
-          <h1>Your preventive care, <span class="accent">planned for you.</span></h1>
-          <p class="lede">CareCal turns your health profile into a personal plan of evidence-based screenings, medication schedules, and reminders, all in one calendar.</p>
-          <div class="store-row">
-            <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
-              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54">
-            </a>
-            <span class="store-note">Free for iPhone</span>
-          </div>
+
+    <!-- Hero: the app's own time-of-day landscape -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-land" aria-hidden="true"></div>
+      <div class="wrap hero-copy">
+        <p class="eyebrow">CareCalendar for iPhone</p>
+        <h1 id="hero-title">Your health, <span class="soft">planned&nbsp;ahead.</span></h1>
+        <p class="lede">Answer a few calm questions and CareCalendar builds your personal plan: the screenings you need and why, reminders for every medicine, and every visit in one place.</p>
+        <div class="store">
+          <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54">
+          </a>
+          <p class="store-note">Free for iPhone<br>Requires iOS 17 or later</p>
         </div>
+      </div>
 
-        <div aria-hidden="true">
-          <div class="phone">
-            <div class="screen">
-              <div class="notch"></div>
-              <p class="scr-title">Today</p>
-              <p class="scr-sub">2 doses left · 1 visit coming up</p>
-
-              <div class="card">
-                <div class="card-head"><span class="card-label">Next visit</span><span class="pill blue">Bundled</span></div>
-                <div class="bundle-title">Annual check-up</div>
-                <div class="tags"><span class="tag">Lipid panel</span><span class="tag">A1c</span><span class="tag">Flu shot</span></div>
-              </div>
-
-              <div class="card">
-                <div class="card-head"><span class="card-label">Today's doses</span><span class="pill coral">Refill in 5 days</span></div>
-                <div class="dose"><span class="check on"></span>Vitamin D<span class="t">8:00 AM</span></div>
-                <div class="dose"><span class="check"></span>Lisinopril 10 mg<span class="t">12:00 PM</span></div>
-                <div class="dose"><span class="check"></span>Metformin 500 mg<span class="t">6:00 PM</span></div>
-              </div>
-
-              <div class="card">
-                <div class="card-head"><span class="card-label">This week</span></div>
-                <div class="mini-cal">
-                  <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-                  <span>1</span><span class="today">2</span><span>3</span><span class="dot">4</span><span>5</span><span>6</span><span class="dot">7</span>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div class="hero-visual">
+        <figure class="phone side left">
+          <img src="/assets/img/screens/screenings.webp" width="720" height="1564"
+               alt="The Screenings tab: 15 of 21 screenings handled and the ones due in the next month.">
+        </figure>
+        <figure class="phone side right">
+          <img src="/assets/img/screens/medications.webp" width="720" height="1564"
+               alt="The Medications tab: 2 of 3 doses taken today, with the next one at 9:00 PM.">
+        </figure>
+        <figure class="phone main">
+          <img src="/assets/img/screens/home.webp" width="720" height="1564" fetchpriority="high"
+               alt="CareCalendar's Home screen for a sample user, Maya: 6 screenings due soon, 3 booked and 12 up to date, above a soft landscape and her plan for the month.">
+        </figure>
+        <div class="glass notify hero-notify floaty" aria-hidden="true">
+          <div class="notify-top"><img src="/assets/icon-96.png" alt="" width="20" height="20">CareCalendar<time>now</time></div>
+          <p class="notify-title">Medication reminder</p>
+          <p class="notify-body">It's time for your 9:00 PM medication.</p>
+          <div class="notify-actions"><span>Taken</span><span>Snooze 15 min</span><span>Skip</span></div>
+        </div>
+        <div class="glass chip-card hero-chip floaty later" aria-hidden="true">
+          <span class="date-tile"><small>DEC</small><b>10</b></span>
+          <span><span class="k">Next up · in 9 days</span><strong>Mammogram</strong>10:30 AM · Screening</span>
         </div>
       </div>
     </section>
 
-    <section id="features">
+    <!-- How it works: a sheet over the landscape, like the app's Home -->
+    <section class="sheet" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Features</span>
-          <h2>Everything your health calendar needs.</h2>
-          <p>Screenings, prescriptions, appointments, and vitals in one place, so nothing important slips through the cracks.</p>
-        </div>
-
-        <div class="features">
-          <article class="feature wide">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15h3M13 15h3"/></svg></div>
-            <div>
-              <h3>CareAI Smart Bundling</h3>
-              <p>Groups related screenings, like blood work, vaccines, and check-ups, into a single provider visit, so you spend less time going back and forth to the clinic.</p>
-            </div>
-          </article>
-
-          <article class="feature">
-            <div class="ico coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="9" y="7" width="6" height="10" rx="1.5"/></svg></div>
-            <h3>Prescription Scanner</h3>
-            <p>Snap a photo of a pill bottle. CareCal reads the medication, dose, and refill details and sets up your reminders.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.6 12 21 12 21z"/><path d="M9 12.5l2 2 4-4"/></svg></div>
-            <h3>Personalized Dashboard</h3>
-            <p>Your age, medical and family history, and lifestyle shape a prioritized list of evidence-based recommendations.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="M9.2 9.2l5.6 5.6"/></svg></div>
-            <h3>Medication Management</h3>
-            <p>A daily dose checklist with custom reminders for every dose and refill, plus room for your doctor's notes.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><circle cx="12" cy="15.5" r="2"/></svg></div>
-            <h3>Integrated Health Calendar</h3>
-            <p>Appointments, medication reminders, and screening due dates side by side in one organized view.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M12 13v5M9.5 15.5h5"/></svg></div>
-            <h3>Seamless Scheduling</h3>
-            <p>Book a doctor's visit or screening right from the app with the details filled in, then sync it to your iPhone calendar.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
-            <h3>Vitals Tracking</h3>
-            <p>Log blood pressure, glucose, and weight over time, with flags when an entry looks out of the ordinary.</p>
-          </article>
-
-          <article class="feature">
-            <div class="ico coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-            <h3>Custom Notifications</h3>
-            <p>Pick your own alert tones for doses, appointments, and important health updates, so you know what each one means.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="how" class="soft">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">How it works</span>
-          <h2>Set up once. Stay on track.</h2>
+        <div class="section-head center reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From a few questions to a plan you can follow.</h2>
         </div>
         <ol class="steps">
-          <li><h3>Build your health profile</h3><p>A guided setup asks about your age, history, family history, and lifestyle.</p></li>
-          <li><h3>Get your personal plan</h3><p>CareCal recommends the screenings you're due for and bundles them into fewer visits.</p></li>
-          <li><h3>Let reminders do the work</h3><p>Doses, refills, and appointments land on your calendar with reminders when they're due.</p></li>
+          <li class="step reveal">
+            <img class="clay" src="/assets/img/icons/icon-profile.webp" alt="" width="84" height="84" loading="lazy">
+            <p class="step-num">Step 1</p>
+            <h3>Take a few calm minutes</h3>
+            <p>A short survey about you, your health and your family history. About 2 to 3 minutes, mostly yes or no, and you can skip anything you'd rather not answer.</p>
+          </li>
+          <li class="step reveal d1">
+            <img class="clay" src="/assets/img/icons/icon-plan.webp" alt="" width="84" height="84" loading="lazy">
+            <p class="step-num">Step 2</p>
+            <h3>Get your personal plan</h3>
+            <p>Every screening recommended for you, how often you need it, when it's due and why it applies to you, with the most urgent first.</p>
+          </li>
+          <li class="step reveal d2">
+            <img class="clay" src="/assets/img/icons/icon-reminders.webp" alt="" width="84" height="84" loading="lazy">
+            <p class="step-num">Step 3</p>
+            <h3>Let CareCalendar keep track</h3>
+            <p>Reminders for doses, refills, visits and screenings, all on one calendar, so the next step is always clear.</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <section id="privacy" class="privacy">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Privacy</span>
-          <h2>Your health data stays yours.</h2>
-          <p>CareCal is built to be a private place to manage your health. Read the full <a href="/privacy.html">Privacy Policy</a>.</p>
+    <!-- Screenings -->
+    <section class="chapter" id="plan" aria-labelledby="plan-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy reveal">
+          <img class="clay" src="/assets/img/icons/health-heart.webp" alt="" width="88" height="88" loading="lazy">
+          <p class="eyebrow">Your screening plan</p>
+          <h2 id="plan-title">Know what you need, and why.</h2>
+          <p class="lede">Your answers about age, health, family history and lifestyle become a preventive plan matched to guidelines from the USPSTF, the American Cancer Society and the CDC.</p>
+          <ul class="ticks">
+            <li>How often you need each screening, and when it's due</li>
+            <li>Higher-risk areas flagged, with the reason in plain words</li>
+            <li>Grouped by area of health: cancer, heart, metabolic and more</li>
+            <li>Mark screenings as booked or done and watch your progress</li>
+          </ul>
         </div>
-        <div class="privacy-grid">
-          <div><h3>Never sold</h3><p>We don't sell, rent, or share your health information for marketing or advertising.</p></div>
-          <div><h3>Stored securely</h3><p>Your profile is protected with secure sign-in and stored in encrypted databases.</p></div>
-          <div><h3>Apple Health, your call</h3><p>CareCal reads from Apple Health only if you give permission.</p></div>
+        <div class="chapter-visual reveal d1">
+          <div class="goo g-plan" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob b3"></i><i class="blob alt b4"></i></div>
+          <figure class="phone back">
+            <img src="/assets/img/screens/survey-health.webp" width="720" height="1564" loading="lazy"
+                 alt="The intake survey's Your health step, asking about conditions like high blood pressure and high cholesterol.">
+          </figure>
+          <figure class="phone front-shift">
+            <img src="/assets/img/screens/screenings.webp" width="720" height="1564" loading="lazy"
+                 alt="The Screenings tab: 15 of 21 screenings handled, a CareAI note on why the mammogram matters this month, and screenings due in the next month.">
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="cta">
+    <!-- CareAI -->
+    <section class="section careai-band" id="careai" aria-labelledby="careai-title">
       <div class="wrap">
-        <img class="icon" src="/assets/icon-512.png" alt="CareCal app icon" width="88" height="88">
-        <h2>Take charge of your preventive care.</h2>
-        <p>CareCal is free on iPhone.</p>
-        <div class="store-row">
+        <div class="ai-grid">
+          <div class="reveal">
+            <img class="ai-orb" src="/assets/img/brand/careai-orb.webp" alt="" width="76" height="76" loading="lazy">
+            <p class="eyebrow">CareAI · optional</p>
+            <h2 id="careai-title">Your plan, in plain words.</h2>
+            <p class="lede">Turn on CareAI for a short daily briefing: what to do first, why it matters for you, and which tests can share one visit. It stays off until you've read exactly what it shares.</p>
+            <ul class="ai-gets">
+              <li><img src="/assets/img/icons/icon-tip.webp" alt="" width="44" height="44" loading="lazy"><span><strong>A daily briefing</strong><span>What matters most in your plan right now, and why.</span></span></li>
+              <li><img src="/assets/img/icons/icon-appointments.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Visits planned for you</strong><span>Screenings grouped so one appointment covers several.</span></span></li>
+              <li><img src="/assets/img/icons/icon-medication.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Notes on your medicines</strong><span>Interactions and timing worth knowing about.</span></span></li>
+              <li><img src="/assets/img/icons/icon-health-data.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Questions for your doctor</strong><span>A short list to bring to your next visit.</span></span></li>
+            </ul>
+          </div>
+
+          <div class="reveal d1">
+            <article class="ai-card" aria-label="Example of a CareAI daily briefing for the sample user">
+              <div class="ai-head">
+                <img src="/assets/img/brand/careai-orb.webp" alt="" width="40" height="40" loading="lazy">
+                <div><strong>Today's briefing</strong><span>By CareAI · updated 9:32 AM</span></div>
+              </div>
+              <p class="ai-title">Two visits this month cover most of your plan.</p>
+              <p class="ai-sum">Your mammogram is booked. Ask for your cholesterol and blood sugar tests in one fasting blood draw at your check-up.</p>
+              <p class="ai-label">Do these first</p>
+              <ol class="ai-list">
+                <li><span class="n">1</span><b>Blood pressure check</b><span class="due">Due Dec 31</span><small>You take lisinopril, so a quick reading shows whether your dose is still right.</small></li>
+                <li><span class="n">2</span><b>Diabetes test (A1C)</b><span class="due">Due Dec 31</span><small>A simple blood test, and it can be done in the same draw as your cholesterol.</small></li>
+                <li><span class="n">3</span><b>Yearly preventive visit</b><span class="due">Due Dec 31</span><small>Your yearly check-up is the easiest place to do several of these at once.</small></li>
+              </ol>
+              <p class="ai-foot">Written by CareAI from your plan. It can be wrong, so check anything important with your clinician.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="ai-facts">
+          <div class="ai-fact reveal">
+            <h3>What is shared</h3>
+            <p>Your age and sex, the conditions, family history, vaccinations and risk factors you entered, your screening plan, the names and doses of your medicines, and the text of labels you scan. Your name and email are never sent.</p>
+          </div>
+          <div class="ai-fact reveal d1">
+            <h3>Where it goes</h3>
+            <p>CareAI uses Google's Gemini models through Firebase and Vertex AI, under Google Cloud terms that don't let Google use it to train its models. Requests only work from the real app.</p>
+          </div>
+          <div class="ai-fact reveal d2">
+            <h3>You stay in control</h3>
+            <p>Turn CareAI off at any time. Without it, CareCalendar builds your plan with its own screening rules on your phone, and nothing is sent to an AI service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medications -->
+    <section class="chapter flip" id="medications" aria-labelledby="meds-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy reveal">
+          <img class="clay" src="/assets/img/icons/icon-medication.webp" alt="" width="88" height="88" loading="lazy">
+          <p class="eyebrow">Medications</p>
+          <h2 id="meds-title">Never miss a dose.</h2>
+          <p class="lede">A calm daily schedule for every medicine. Mark a dose taken, snooze it or skip it right from the reminder, and medicines due at the same time arrive together.</p>
+          <div class="note">
+            <img src="/assets/img/icons/icon-reminders.webp" alt="" width="52" height="52" loading="lazy">
+            <div>
+              <strong>Critical Alerts for the doses that matter</strong>
+              <p>With your permission, reminders can sound even when your phone is on silent or in a Focus. Choose every medicine, high-priority ones only, or turn it off.</p>
+            </div>
+          </div>
+        </div>
+        <div class="chapter-visual reveal d1">
+          <div class="goo g-meds" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob round b3"></i><i class="blob alt b4"></i></div>
+          <figure class="phone">
+            <img src="/assets/img/screens/medications.webp" width="720" height="1564" loading="lazy"
+                 alt="The Medications tab: a ring showing 2 of 3 doses taken today, next at 9:00 PM, and today's schedule of Lisinopril, Vitamin D3 and Atorvastatin.">
+          </figure>
+          <div class="glass notify float" aria-hidden="true">
+            <div class="notify-top"><img src="/assets/icon-96.png" alt="" width="20" height="20" loading="lazy">CareCalendar<time>now</time></div>
+            <p class="notify-title">Medication reminder</p>
+            <p class="notify-body">Atorvastatin, 20 mg tablet. It's time for your 9:00 PM medication.</p>
+            <div class="notify-actions"><span>Taken</span><span>Snooze 15 min</span><span>Skip</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Label scanning -->
+    <section class="chapter" id="scan" aria-labelledby="scan-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy reveal">
+          <img class="clay" src="/assets/img/icons/icon-camera.webp" alt="" width="88" height="88" loading="lazy">
+          <p class="eyebrow">Label scanning</p>
+          <h2 id="scan-title">Snap the label. Skip the typing.</h2>
+          <p class="lede">Take a photo of your prescription bottle and CareAI reads the medicine, dose, schedule, refills, prescriber and pharmacy. Check each detail, save, and your reminders and refill dates are set.</p>
+          <p class="privacy-line">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="4" y="8.5" width="12" height="9" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M6.8 8.5V6.3a3.2 3.2 0 0 1 6.4 0v2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Your name, address, date of birth and prescription numbers are removed on your phone before anything is sent.</span>
+          </p>
+        </div>
+        <div class="chapter-visual reveal d1">
+          <div class="goo g-scan" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob b3"></i><i class="blob alt b4"></i></div>
+          <figure class="phone front-shift">
+            <img src="/assets/img/screens/scan.webp" width="720" height="1564" loading="lazy"
+                 alt="Scan a label: a photo of a Levothyroxine bottle and the details CareAI read from it, including 50 mcg tablet, once daily, 3 refills left, prescriber and pharmacy.">
+          </figure>
+          <figure class="bottle float">
+            <img src="/assets/img/brand/sample-bottle.webp" width="540" height="717" loading="lazy"
+                 alt="A sample prescription bottle of Levothyroxine 50 mcg from a made-up pharmacy.">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Refills -->
+    <section class="chapter flip" id="refills" aria-labelledby="refills-title">
+      <div class="wrap chapter-grid">
+        <div class="chapter-copy reveal">
+          <img class="clay" src="/assets/img/icons/icon-share.webp" alt="" width="88" height="88" loading="lazy">
+          <p class="eyebrow">Refills</p>
+          <h2 id="refills-title">Refills, sorted before you run out.</h2>
+          <p class="lede">CareCalendar keeps count of what's left and reminds you before you run out. When it's time, it writes the request for you.</p>
+          <ul class="ticks">
+            <li>To your pharmacy, or to your prescriber when you're out of refills</li>
+            <li>Open it in Mail or copy it, and change anything you like</li>
+            <li>Refill dates and reminders set from the label you scanned</li>
+          </ul>
+        </div>
+        <div class="chapter-visual reveal d1">
+          <div class="goo g-refill" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob b3"></i></div>
+          <figure class="phone back">
+            <img src="/assets/img/screens/refills.webp" width="720" height="1564" loading="lazy"
+                 alt="Today's schedule with a Refills card: time to refill Lisinopril, runs out December 5, with an Ask for a refill button.">
+          </figure>
+          <figure class="phone front-shift">
+            <img src="/assets/img/screens/refill-email.webp" width="720" height="1564" loading="lazy"
+                 alt="Ask for a refill: a ready-to-send message to Dr. Priya Shah asking for a new Lisinopril prescription, with Open in Mail and Copy message buttons.">
+          </figure>
+          <div class="glass chip-card refill-chip float floaty" aria-hidden="true">
+            <img class="clay-mini" src="/assets/img/icons/icon-reminders.webp" alt="" width="40" height="40" loading="lazy">
+            <span><span class="k">Time to refill</span><strong>Lisinopril</strong>Runs out Dec 5 · 2 refills left</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar, cycle, share -->
+    <section class="section" id="more" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">And everything around it</p>
+          <h2 id="more-title">The rest of your care, in the same calm place.</h2>
+        </div>
+        <ul class="trio" aria-label="More features" tabindex="0">
+          <li class="trio-card reveal">
+            <div class="goo g-t1" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i></div>
+            <h3>Every visit in one place.</h3>
+            <p>Booked visits, screening due dates and your own events on one calendar. Find a place nearby and add visits to your iPhone's Calendar.</p>
+            <figure class="phone"><img src="/assets/img/screens/calendar.webp" width="720" height="1564" loading="lazy" alt="The Calendar tab for December 2026, with the next visit, a mammogram on December 10 at 10:30 AM."></figure>
+          </li>
+          <li class="trio-card reveal d1">
+            <div class="goo g-t2" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i></div>
+            <h3>Understand your cycle.</h3>
+            <p>Log your period, flow and symptoms. Predictions learn from your own logs, with private reminders, when cycle tracking applies to you.</p>
+            <figure class="phone"><img src="/assets/img/screens/cycle.webp" width="720" height="1564" loading="lazy" alt="Your cycle: day 9, follicular phase, next period in 20 days, with buttons to log a period or a day."></figure>
+          </li>
+          <li class="trio-card reveal d2">
+            <div class="goo g-t3" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i></div>
+            <h3>Walk in with the full picture.</h3>
+            <p>A clear PDF summary of your plan, medicines and history to send ahead, print, or show at your visit.</p>
+            <figure class="phone"><img src="/assets/img/screens/share.webp" width="720" height="1564" loading="lazy" alt="Share a summary: a preview of the PDF health summary with higher-risk areas, medicines and screenings due, and a Share PDF button."></figure>
+          </li>
+        </ul>
+
+        <ul class="also">
+          <li class="reveal"><img src="/assets/img/icons/icon-progress.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Your readings</strong><span>Log blood pressure, glucose, weight and more, with a flag when one looks unusual.</span></span></li>
+          <li class="reveal d1"><img src="/assets/img/icons/health-lab.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Screening history</strong><span>Record results and dates so your next due date is always right.</span></span></li>
+          <li class="reveal d1"><img src="/assets/img/icons/health-vaccine.webp" alt="" width="48" height="48" loading="lazy"><span><strong>Vaccines included</strong><span>Recommended shots sit in your plan next to your screenings.</span></span></li>
+          <li class="reveal d2"><img src="/assets/img/icons/care-a-i-sparkles.webp" alt="" width="48" height="48" loading="lazy"><span><strong>A one-minute tour</strong><span>A short guided tour shows where everything is the first time you open it.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Film -->
+    <section class="section film" aria-labelledby="film-title">
+      <div class="goo g-film" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob round b3"></i><i class="blob alt b4"></i><i class="blob b5"></i></div>
+      <div class="wrap film-grid">
+        <div class="reveal">
+          <p class="eyebrow">See it in a minute</p>
+          <h2 id="film-title">A calmer way to keep track of your health.</h2>
+          <p class="lede" id="film-desc">A one-minute walk through CareCalendar with a sample user: the survey, her screening plan, scanning a prescription label, dose reminders, a refill request and her calendar. It has music and no narration.</p>
+          <div class="store">
+            <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
+              <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54" loading="lazy">
+            </a>
+          </div>
+        </div>
+        <div class="film-frame reveal d1">
+          <video controls playsinline preload="none" poster="/assets/video/film-poster.webp" aria-describedby="film-desc" width="720" height="1280">
+            <source src="/assets/video/carecalendar-film.mp4" type="video/mp4">
+            <a href="/assets/video/carecalendar-film.mp4">Download the CareCalendar film (MP4)</a>
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section night" id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap night-grid">
+        <div class="reveal">
+          <img class="clay" src="/assets/img/icons/icon-privacy.webp" alt="" width="92" height="92" loading="lazy">
+          <p class="eyebrow">Privacy</p>
+          <h2 id="privacy-title">Private by design.</h2>
+          <p class="lede">Your health information is yours. CareCalendar is built to keep it that way, and to tell you plainly what happens to it. Read the full <a href="/privacy.html">Privacy Policy</a>.</p>
+        </div>
+        <ul class="promises">
+          <li class="promise reveal">
+            <h3>Never sold</h3>
+            <p>We don't sell, rent or share your health information for marketing or advertising.</p>
+          </li>
+          <li class="promise reveal d1">
+            <h3>Stored securely</h3>
+            <p>Your profile is protected by secure sign-in and kept in encrypted storage. Delete your account and data from inside the app at any time.</p>
+          </li>
+          <li class="promise reveal d1">
+            <h3>AI only if you say so</h3>
+            <p>CareAI is off until you turn it on, and you can see exactly what it shares first. Your name and email are never sent.</p>
+          </li>
+          <li class="promise reveal d2">
+            <h3>Labels cleaned on your phone</h3>
+            <p>Before a scanned label is sent to CareAI, your name, address, date of birth and prescription numbers are removed on your device.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Questions</p>
+          <h2 id="faq-title">Good to know.</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>How much does CareCalendar cost?</summary>
+            <div class="answer"><p>CareCalendar is free to download on the App Store. It runs on iPhone with iOS 17 or later.</p></div>
+          </details>
+          <details>
+            <summary>Where do the screening recommendations come from?</summary>
+            <div class="answer"><p>From published preventive care guidelines, including the U.S. Preventive Services Task Force (USPSTF), the American Cancer Society and the CDC. CareCalendar matches them to your age, sex, health history, family history and lifestyle.</p><p>Guidelines are general. Your clinician knows your situation and has the final word.</p></div>
+          </details>
+          <details>
+            <summary>Do I have to use CareAI?</summary>
+            <div class="answer"><p>No. CareAI is optional and stays off until you turn it on. Without it, CareCalendar still builds your full screening plan with its own rules on your phone, and every reminder works the same.</p></div>
+          </details>
+          <details>
+            <summary>Will reminders work when my phone is on silent?</summary>
+            <div class="answer"><p>Yes, if you allow Critical Alerts. You can let every medicine reminder sound through silent mode and Focus, only the ones you mark as high priority, or none. You can change this any time in the app.</p></div>
+          </details>
+          <details>
+            <summary>Is CareCalendar a substitute for my doctor?</summary>
+            <div class="answer"><p>No. CareCalendar helps you organize your care and remember what's next. It doesn't diagnose or treat anything. Always talk with a qualified healthcare provider about your health, and in an emergency call 911 or your local emergency number.</p></div>
+          </details>
+          <details>
+            <summary>How do I delete my data?</summary>
+            <div class="answer"><p>You can delete your account from inside the app at any time. This permanently removes your profile, reminders and the health information you entered from our servers. Need help? <a href="/support.html">Contact support</a>.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="finale" aria-labelledby="finale-title">
+      <div class="wrap reveal">
+        <img class="app-icon" src="/assets/icon-512.png" alt="CareCalendar app icon" width="104" height="104" loading="lazy">
+        <h2 id="finale-title">Take a few calm minutes for your health.</h2>
+        <p class="lede">Download CareCalendar, answer a short survey, and see your plan today.</p>
+        <div class="store">
           <a class="store-badge" href="https://apps.apple.com/us/app/carecal/id6751422803">
-            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54">
+            <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" width="162" height="54" loading="lazy">
           </a>
+          <div class="qr">
+            <img src="/assets/img/brand/app-store-qr.svg" alt="" width="76" height="76" loading="lazy">
+            <span><strong>On your computer?</strong>Scan with your iPhone<br>camera to open the App Store.</span>
+          </div>
         </div>
       </div>
     </section>
-
-    <div class="disclaimer">
-      <div class="wrap">
-        <p class="box"><strong>Medical disclaimer:</strong> CareCal is an informational tool, not a substitute for professional medical advice, diagnosis, or treatment. Recommendations are based on general guidelines and may not fit every situation. Always talk with a qualified healthcare provider about your health. In an emergency, call 911 or your local emergency number.</p>
-      </div>
-    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap foot">
-      <span>&copy; 2026 CareCal</span>
-      <ul>
-        <li><a href="/support.html">Support</a></li>
-        <li><a href="/privacy.html">Privacy Policy</a></li>
-        <li><a href="/terms.html">Terms of Service</a></li>
-      </ul>
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32">CareCalendar</a>
+        <ul class="foot-links">
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar">Contact</a></li>
+        </ul>
+      </div>
+      <p class="disclaimer"><strong>Medical disclaimer.</strong> CareCalendar is an organizational and informational tool, not a substitute for professional medical advice, diagnosis or treatment. Recommendations are based on general guidelines and may not fit every situation. Always talk with a qualified healthcare provider about your health. In an emergency, call 911 or your local emergency number.</p>
+      <p class="legal">&copy; <span data-year>2026</span> CareCalendar. All screens show a made-up sample user. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
     </div>
   </footer>
 </body>

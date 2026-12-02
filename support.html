@@ -1,136 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-tod="dawn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CareCalendar Support</title>
-    <link rel="icon" type="image/png" href="./Icon.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .gradient-text {
-            background: -webkit-linear-gradient(45deg, #3B82F6, #8B5CF6);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Support · CareCalendar</title>
+  <meta name="description" content="Help with CareCalendar: getting started, reminders and Critical Alerts, label scanning, refills, CareAI, and your data.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111312" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://carecal.org/support.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js"></script>
+  <meta name="apple-itunes-app" content="app-id=6751422803">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CareCalendar">
+  <meta property="og:title" content="Support · CareCalendar">
+  <meta property="og:description" content="Help with CareCalendar: getting started, reminders and Critical Alerts, label scanning, refills, CareAI, and your data.">
+  <meta property="og:image" content="https://carecal.org/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header class="bg-white/80 backdrop-blur-lg border-b border-gray-200 sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="./index.html" class="flex items-center space-x-3">
-                <img src="./Icon.png" alt="CareCalendar App Icon" class="w-8 h-8 rounded-lg">
-                <span class="text-xl font-bold text-gray-900">CareCalendar</span>
-            </a>
-            <a href="./index.html" class="text-sm font-medium text-blue-600 hover:text-blue-500 transition-colors">Home</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32">CareCalendar</a>
+      <ul class="nav-links">
+        <li><a href="/#plan">Features</a></li>
+        <li><a href="/#careai">CareAI</a></li>
+        <li><a href="/#privacy">Privacy</a></li>
+        <li><a href="/support.html" aria-current="page">Support</a></li>
+      </ul>
+      <a class="btn btn-small" href="https://apps.apple.com/us/app/carecal/id6751422803">Get the app</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="goo g-page" aria-hidden="true"><i class="blob b1"></i><i class="blob alt b2"></i><i class="blob b3"></i></div>
+      <div class="wrap">
+        <div class="prose">
+          <p class="eyebrow">Support</p>
+          <h1 id="page-title">How can we help?</h1>
+          <p class="lede">Answers to common questions about CareCalendar, and a real person when you need one.</p>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main class="container mx-auto px-6 py-12 md:py-20">
-        <div class="max-w-4xl mx-auto">
+    <div class="wrap">
+      <div class="prose">
+        <ul class="help-grid">
+          <li><a href="#start"><img src="/assets/img/icons/icon-profile.webp" alt="" width="56" height="56"><h3>Getting started</h3><p class="muted">Your plan and where the recommendations come from.</p></a></li>
+          <li><a href="#medicines"><img src="/assets/img/icons/icon-reminders.webp" alt="" width="56" height="56"><h3>Medicines and reminders</h3><p class="muted">Reminders, Critical Alerts, label scanning and refills.</p></a></li>
+          <li><a href="#data"><img src="/assets/img/icons/icon-privacy.webp" alt="" width="56" height="56"><h3>CareAI and your data</h3><p class="muted">Turning CareAI on or off, privacy and deleting your account.</p></a></li>
+        </ul>
 
-            <div class="text-center mb-12 md:mb-16">
-                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight gradient-text">Support & FAQ</h1>
-                <p class="mt-4 text-lg text-gray-600">Your guide to getting the most out of CareCalendar.</p>
-            </div>
-
-            <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-200">
-                <h2 class="text-2xl font-bold mb-8 text-gray-900">Frequently Asked Questions</h2>
-                
-                <div class="space-y-6" id="faq-accordion">
-                    <div class="border-b border-gray-200 pb-4">
-                        <button class="w-full flex justify-between items-center text-left focus:outline-none accordion-toggle">
-                            <span class="text-lg font-semibold text-gray-800">Is CareCalendar a substitute for a doctor?</span>
-                            <svg class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="accordion-content mt-4">
-                            <p class="text-gray-600 leading-relaxed">
-                                **No, absolutely not.** CareCalendar is an informational and organizational tool designed for educational purposes only. It is not a medical device and does not provide medical advice. Always consult with a qualified healthcare professional for diagnosis, treatment, and any medical decisions.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="border-b border-gray-200 pb-4">
-                        <button class="w-full flex justify-between items-center text-left focus:outline-none accordion-toggle">
-                            <span class="text-lg font-semibold text-gray-800">How are my health recommendations generated?</span>
-                            <svg class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="accordion-content mt-4">
-                            <p class="text-gray-600 leading-relaxed">
-                                Our recommendations are generated by an intelligent screening engine that analyzes the information you provide in your health profile (like age, medical history, and family history) and compares it against established, evidence-based medical guidelines from leading health organizations.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="border-b border-gray-200 pb-4">
-                        <button class="w-full flex justify-between items-center text-left focus:outline-none accordion-toggle">
-                            <span class="text-lg font-semibold text-gray-800">Is my health data private and secure?</span>
-                            <svg class="w-6 h-6 text-gray-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                        </button>
-                        <div class="accordion-content mt-4">
-                            <p class="text-gray-600 leading-relaxed">
-                                Yes. We take your privacy very seriously. Your data is protected using industry-standard security measures. If you connect with Apple HealthKit, your data is managed according to Apple's strict privacy and security protocols. We never share your personal health data with third parties.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-12 text-center bg-white p-8 rounded-2xl shadow-md border border-gray-200">
-                <h2 class="text-2xl font-bold text-gray-900">Still Have Questions?</h2>
-                <p class="mt-3 text-lg text-gray-600">Our support team is here to help you on your health journey.</p>
-                <a href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar%20App%20Support" class="mt-6 inline-block bg-blue-600 text-white font-bold text-lg py-3 px-8 rounded-full hover:bg-blue-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
-                    Contact Support
-                </a>
-            </div>
+        <section class="faq-group" aria-labelledby="start">
+        <h2 id="start">Getting started</h2>
+        <div class="faq">
+          <details>
+            <summary>Is CareCalendar a substitute for a doctor?</summary>
+            <div class="answer"><p><strong>No.</strong> CareCalendar is an informational and organizational tool. It is not a medical device and does not provide medical advice, diagnosis or treatment. Always talk with a qualified healthcare professional about your health and before making medical decisions. In an emergency, call 911 or your local emergency number.</p></div>
+          </details>
+          <details>
+            <summary>How are my screening recommendations made?</summary>
+            <div class="answer"><p>CareCalendar compares the answers in your health profile, such as your age, sex, health history, family history and lifestyle, with published preventive care guidelines from organizations including the U.S. Preventive Services Task Force (USPSTF), the American Cancer Society and the CDC.</p><p>Each screening shows how often it's recommended, when it's due, and why it applies to you. Keeping your profile up to date keeps your plan accurate.</p></div>
+          </details>
         </div>
-    </main>
+        </section>
 
-    <footer class="bg-gray-100 border-t border-gray-200 mt-16">
-        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
-            <p>&copy; 2025 The Catalyst Magazine. All Rights Reserved.</p>
+        <section class="faq-group" aria-labelledby="medicines">
+        <h2 id="medicines">Medicines and reminders</h2>
+        <div class="faq">
+          <details>
+            <summary>I'm not getting medication reminders.</summary>
+            <div class="answer">
+              <p>A few things to check:</p>
+              <ul>
+                <li>In the iPhone Settings app, open Notifications, then CareCalendar, and make sure Allow Notifications is on.</li>
+                <li>Make sure the medicine has reminder times set in CareCalendar.</li>
+                <li>If your phone is on silent or in a Focus, turn on Critical Alerts for CareCalendar in Settings, then choose which medicines can use them in the app.</li>
+              </ul>
+              <p>Still stuck? <a href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar%20reminders">Write to us</a> with your iPhone model and iOS version.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What are Critical Alerts?</summary>
+            <div class="answer"><p>Critical Alerts let a medication reminder play a sound even when your phone is on silent or in a Focus. They only work if you allow them. In the app you can use them for every medicine, only for medicines you mark as high priority, or not at all.</p></div>
+          </details>
+          <details>
+            <summary>How do I scan a prescription label?</summary>
+            <div class="answer"><p>Label scanning uses CareAI, so turn CareAI on first. Then open the Medications tab, tap the scan button, and take or choose a photo of the front of the label (a photo of the side is optional). Tap Read with CareAI, check each detail against the label, and tap Add this medicine.</p><p>Your name, address, date of birth and prescription numbers are removed on your phone before anything is sent.</p></div>
+          </details>
+          <details>
+            <summary>How do I ask for a refill?</summary>
+            <div class="answer"><p>When a medicine is running low, it appears under Refills on the Medications tab. Tap Ask for a refill, choose your pharmacy or your prescriber, and CareCalendar writes the message for you. Change anything you like, then open it in Mail or copy it.</p></div>
+          </details>
         </div>
-    </footer>
+        </section>
 
-    <script>
-        // JavaScript for accordion functionality
-        document.addEventListener('DOMContentLoaded', function () {
-            const accordionToggles = document.querySelectorAll('.accordion-toggle');
+        <section class="faq-group" aria-labelledby="data">
+        <h2 id="data">CareAI and your data</h2>
+        <div class="faq">
+          <details>
+            <summary>How do I turn CareAI on or off?</summary>
+            <div class="answer"><p>CareAI is optional and off until you turn it on. Before it starts, CareCalendar shows exactly what it shares. You can turn it off at any time in More › Preferences. Without CareAI, CareCalendar builds your plan with its own screening rules on your phone and nothing is sent to an AI service.</p></div>
+          </details>
+          <details>
+            <summary>Is my health data private and secure?</summary>
+            <div class="answer"><p>Yes. Your account is protected by secure sign-in and your profile is kept in encrypted storage. We never sell, rent or share your health information for marketing or advertising. If you connect Apple Health, that data is handled under Apple's HealthKit privacy rules. Read the full <a href="/privacy.html">Privacy Policy</a>.</p></div>
+          </details>
+          <details>
+            <summary>How do I delete my account and data?</summary>
+            <div class="answer"><p>You can delete your account from inside the app at any time. Deleting it permanently removes your profile, reminders and the health information you entered from our servers. If you can't get into the app, <a href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar%20account%20deletion">email us</a> from the address you signed up with.</p></div>
+          </details>
+        </div>
+        </section>
 
-            accordionToggles.forEach(button => {
-                button.addEventListener('click', () => {
-                    const content = button.nextElementSibling;
-                    const icon = button.querySelector('svg');
+        <div class="contact-card">
+          <h2>Still have a question?</h2>
+          <p class="muted">Write to us and we'll help. Please don't include health details in your email.</p>
+          <a class="btn" href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar%20support">Email support</a>
+        </div>
+      </div>
+    </div>
+  </main>
 
-                    document.querySelectorAll('.accordion-content').forEach(item => {
-                        if (item !== content && item.style.maxHeight) {
-                            item.style.maxHeight = null;
-                            item.previousElementSibling.querySelector('svg').classList.remove('rotate-180');
-                        }
-                    });
-
-                    if (content.style.maxHeight) {
-                        content.style.maxHeight = null;
-                        icon.classList.remove('rotate-180');
-                    } else {
-                        content.style.maxHeight = content.scrollHeight + "px";
-                        icon.classList.add('rotate-180');
-                    }
-                });
-            });
-        });
-    </script>
-
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="/"><img src="/assets/icon-96.png" alt="" width="32" height="32">CareCalendar</a>
+        <ul class="foot-links">
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="mailto:stemcatalystmagazine@gmail.com?subject=CareCalendar">Contact</a></li>
+        </ul>
+      </div>
+      <p class="disclaimer"><strong>Medical disclaimer.</strong> CareCalendar is an organizational and informational tool, not a substitute for professional medical advice, diagnosis or treatment. Recommendations are based on general guidelines and may not fit every situation. Always talk with a qualified healthcare provider about your health. In an emergency, call 911 or your local emergency number.</p>
+      <p class="legal">&copy; <span data-year>2026</span> CareCalendar. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </footer>
 </body>
 </html>
