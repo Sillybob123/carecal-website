@@ -28,12 +28,15 @@ To change the site, edit a file and commit to `main`; GitHub Pages republishes i
 Link to pages without `.html` (`/privacy`, `/terms`, `/support`). GitHub Pages serves `privacy.html` at `/privacy`,
 and `site.js` tidies the address bar when someone arrives on an old `.html` link, so those keep working too.
 
-## Icons
+## Icons and decoration
 
-Icons are [Lucide](https://lucide.dev) line icons (ISC licence, see `assets/LICENSE-lucide.txt`), drawn at a 1.75 stroke
-inside soft tinted tiles: `<span class="tile lg coral"><svg class="ic"><use href="#i-pill"/></svg></span>`.
-Each page carries a hidden `<svg class="sprite">` near the top of `<body>` with a `<symbol id="i-NAME">` for every icon
-it uses. To add one, copy the inner shapes of `icons/NAME.svg` from the `lucide-static` package into a new symbol there.
+The site has no decorative icons, icon tiles or drifting background shapes. John found that look AI-made, so pages
+rely on type, the app screenshots and hairline-divided panels (`.steps`, `.ai-facts`, `.also`, `.help-grid`), the way
+apple.com does. Don't add them back.
+
+The one icon left is the CareAI sparkle inside the mock of the app's briefing card on the home page, drawn as the app
+draws it. It is a [Lucide](https://lucide.dev) icon (ISC licence, see `assets/LICENSE-lucide.txt`) in a hidden
+`<svg class="sprite">` near the top of `<body>` in `index.html`.
 
 ## Logo and app icon
 

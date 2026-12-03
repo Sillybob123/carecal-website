@@ -348,18 +348,6 @@
       for (var j = 0; j < items.length; j++) io.observe(items[j]);
     }
 
-    // Pause the drifting shapes while they're off screen (saves battery on phones).
-    var goos = document.querySelectorAll(".goo");
-    if ("IntersectionObserver" in window && goos.length) {
-      var gio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var blobs = e.target.querySelectorAll(".blob");
-          for (var k = 0; k < blobs.length; k++) blobs[k].style.animationPlayState = e.isIntersecting ? "running" : "paused";
-        });
-      });
-      for (var g = 0; g < goos.length; g++) gio.observe(goos[g]);
-    }
-
     // Legal pages: highlight the section you're reading in "On this page".
     var tocLinks = document.querySelectorAll(".toc a");
     if (tocLinks.length && "IntersectionObserver" in window) {
